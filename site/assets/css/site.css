@@ -362,3 +362,14 @@ footer.site-footer .foot-social:hover { color: var(--accent); }
 
 /* Mobile: sem lettering no nav; a casinha entra só ao rolar */
 @media (max-width: 768px) { .nav-logo .nav-wordmark { display: none; } }
+
+/* Cases: texto e galerias alternados */
+.case-gallery { gap: 24px; margin-bottom: 8px; align-items: start; }
+.case-gallery figure { background: none; min-width: 0; }
+.case-gallery img { display: block; width: 100%; height: auto; }
+.case-cover + .case-body { padding-top: 96px; }
+.case-gallery + .case-body { padding-top: 88px; }
+.case-body .prose a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+.case-body .prose p + ul { margin-top: 24px; }
+@media (max-width: 768px) { .case-gallery { gap: 16px; } .case-gallery figure.full { grid-column: auto; } .case-cover + .case-body, .case-gallery + .case-body { padding-top: 56px; } }
+.case-gallery figcaption { color: var(--text-muted); font-size: 11px; }

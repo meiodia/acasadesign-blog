@@ -21,13 +21,13 @@
 - Consultoria de design: Estratégia de design, DesignOps e mentoria.
 
 ## Projetos
-- [Fatia](https://acasadesign.pro/projetos/fatia/): Um app de finanças pessoais que mostra quanto sobra até o próximo salário, centavo por centavo. Product design feito com IA, do conceito às telas em modo claro e escuro.
-- [Xingu4H Patient](https://acasadesign.pro/projetos/xingu4h-patient/): Um app para o paciente organizar consultas, tratamentos, medicamentos e atividades num só lugar. Do entendimento ao handoff em quatro semanas.
-- [Newfrut](https://acasadesign.pro/projetos/newfrut/): Embalagem do suco de laranja integral Newfrut: lettering manual, ilustração e cor para destacar um produto 100% natural na gôndola.
-- [Junta Junta](https://acasadesign.pro/projetos/junta-junta/): Marca e app para vaquinhas entre amigos: criar uma junta, chamar a turma e acompanhar cada contribuição até a meta.
-- [Bravos](https://acasadesign.pro/projetos/bravos/): Identidade visual para um festival de churrasco: lettering rústico, textura e a atmosfera do fogo de chão.
-- [Ookini](https://acasadesign.pro/projetos/ookini/): Logotipo da Ookini: símbolo floral de inspiração japonesa e lettering de traço manual.
-- [Doodling](https://acasadesign.pro/projetos/doodling/): Coleção de ilustrações desenhadas à mão e organizadas em padrão: caveiras, mãos, cactos, raios e outros símbolos da cultura pop.
+- [Fatia](https://acasadesign.pro/projetos/fatia/): Case do Fatia, app de finanças pessoais: marca, UI em modo claro e escuro e um motor de cálculo que mostra quanto sobra até o próximo salário.
+- [Xingu4H Patient](https://acasadesign.pro/projetos/xingu4h-patient/): Case de UX e UI do app de saúde Xingu4H Patient: benchmark, personas, arquitetura da informação e telas para consultas, exames e tratamentos.
+- [Newfrut](https://acasadesign.pro/projetos/newfrut/): Case da Newfrut, marca de sucos de Contagem-MG: reposicionamento, logotipo em lettering, redesign de embalagem com antes e depois e aplicações.
+- [Junta Junta](https://acasadesign.pro/projetos/junta-junta/): Case do Junta Junta, app de vaquinha entre amigos: logotipo, paleta de cores e telas para criar, encontrar e contribuir com uma arrecadação.
+- [Bravos](https://acasadesign.pro/projetos/bravos/): Case do Bravos BBQ do Vale, festival de churrasco em Guaratinguetá-SP: naming, lettering desenhado à mão, paleta de cores e aplicações da marca.
+- [Ookini](https://acasadesign.pro/projetos/ookini/): Case da marca Ookini: logotipo com símbolo floral de inspiração japonesa, lettering de traço manual e aplicações em cardápio e quadro-negro.
+- [Doodling](https://acasadesign.pro/projetos/doodling/): Case Doodling: ilustrações feitas à mão viram padronagem de marca e ganham embalagens, papelaria e folder da hamburgueria Jow Texas Burger.
 
 ## Perguntas frequentes
 - O que a Casa Design faz? Somos um estúdio de branding em Belo Horizonte. Criamos identidade visual, brand design, sites e produtos digitais, do conceito ao que vai ao ar.
