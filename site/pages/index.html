@@ -213,6 +213,43 @@
 @media(max-width:768px){#fundador .founder{grid-template-columns:1fr}#fundador .founder-stats{gap:28px 40px}#fundador .founder-stats dt{font-size:56px}#fundador .founder-stats div{flex:1 1 40%}#fundador .founder-quote{font-size:19px}}
 </style>
   <link rel="preload" as="image" href="assets/img/casa-3d.webp" type="image/webp" fetchpriority="high">
+<style id="type-scale">
+/* Escala de tipo e respiro da home (vem por último) */
+#hero .hero-tag{font-size:12px}
+#hero .hero-sub{font-size:clamp(17px,1.3vw,20px);line-height:1.7}
+#hero .hero-btn{font-size:13px;padding:18px 30px}
+#estudio .principle .n,#estudio .es-foot{font-size:12px}
+#estudio .principle p{font-size:16px;line-height:1.7}
+.svl-item h3{font-size:clamp(28px,3.4vw,52px)}
+.svl-item h3 button{padding:26px 0}
+.svl-body p,.svl-body>a{font-size:17px;line-height:1.7}
+#processo .pr-head{margin-bottom:clamp(64px,7vw,112px)}
+#processo .pr-lede{font-size:clamp(18px,1.35vw,21px)}
+#processo .pr-n,#processo .pr-foot{font-size:12px}
+#processo .pr-step p{font-size:16px;line-height:1.7}
+#projetos .works-more-link{font-size:13px;padding:32px 36px}
+#projetos .work-card.featured .work-desc{font-size:14px}
+#fundador .founder-stats dd{font-size:12px}
+#fundador .founder-quote{font-size:26px}
+#diagnostico .dg-top,#diagnostico .dgx-stats{font-size:12px}
+#diagnostico .dgx-sub{font-size:clamp(18px,1.35vw,21px)}
+#diagnostico .dg-opt{font-size:16px}
+#diagnostico .dg-opt span,#diagnostico .dg-btn,#diagnostico .dg-link,#diagnostico .dg-note,#diagnostico .dg-price{font-size:13px}
+#diagnostico .dg-hint{font-size:15px}
+#diagnostico .dg-res p{font-size:17px}
+#faq summary{font-size:clamp(18px,1.4vw,21px);padding-top:28px;padding-bottom:28px}
+#faq details p{font-size:16px;line-height:1.75}
+#repertorio{padding-top:72px;padding-bottom:72px}
+@media(max-width:768px){
+  #hero .hero-btn{padding:16px 22px}
+  .svl-item h3{font-size:30px}
+  .svl-item h3 button{padding:22px 0}
+  #projetos .works-more-link{padding:24px 20px;font-size:12px}
+  #projetos .work-card:not(.featured) .work-title{font-size:18px}
+  #faq summary{font-size:18px;padding-top:22px;padding-bottom:22px}
+  #repertorio{padding-top:56px;padding-bottom:56px}
+}
+</style>
 </head>
 <body class="home">
 

@@ -373,3 +373,48 @@ footer.site-footer .foot-social:hover { color: var(--accent); }
 .case-body .prose p + ul { margin-top: 24px; }
 @media (max-width: 768px) { .case-gallery { gap: 16px; } .case-gallery figure.full { grid-column: auto; } .case-cover + .case-body, .case-gallery + .case-body { padding-top: 56px; } }
 .case-gallery figcaption { color: var(--text-muted); font-size: 11px; }
+
+/* ===== Escala de tipo e respiro (dez/2026) ===== */
+:root { --pad: clamp(24px, 5vw, 88px); --sec: clamp(112px, 11vw, 176px); }
+body { font-size: 17px; line-height: 1.65; }
+section { padding: var(--sec) var(--pad); }
+.section-tag { font-size: 12px; margin-bottom: 32px; }
+.section-title { font-size: clamp(44px, 5.8vw, 84px); margin-bottom: clamp(56px, 6vw, 96px); }
+.lead { font-size: clamp(18px, 1.35vw, 21px); line-height: 1.75; max-width: 680px; }
+.hero-sub { font-size: clamp(17px, 1.25vw, 19px); }
+.principle .n, .service .n, .step .n { font-size: 12px; }
+.principle h3, .service h3, .step h3 { font-size: clamp(24px, 2vw, 30px); margin-bottom: 14px; }
+.principle p, .service p, .step p { font-size: 16px; line-height: 1.7; }
+.chip { font-size: 11px; }
+.works-head { margin-bottom: clamp(48px, 5vw, 80px); }
+.work-tag { font-size: 11px; }
+.work-title { font-size: clamp(28px, 2.4vw, 36px); }
+.work-desc { font-size: 15px; line-height: 1.6; }
+.mono-link { font-size: 13px; }
+.founder h3 { font-size: clamp(32px, 3vw, 44px); }
+.founder p + p { margin-top: 20px; }
+.contact-link { padding: 24px 0; }
+.contact-link-label, .avail-label { font-size: 12px; }
+.contact-link-value { font-size: 18px; }
+.avail-text { font-size: 18px; line-height: 1.45; }
+.contact-availability { padding: 40px 48px; }
+footer.site-footer p, footer.site-footer .foot-social { font-size: 12px; }
+.breadcrumb, .case-body h2 { font-size: 12px; }
+.case-meta dt, .gallery figcaption, .case-gallery figcaption, .case-nav span { font-size: 12px; }
+.case-meta dd { font-size: 17px; }
+.case-body .prose { font-size: clamp(18px, 1.4vw, 21px); line-height: 1.75; }
+@media (max-width: 768px) {
+  :root { --pad: 24px; --sec: 96px; }
+  body { font-size: 16px; }
+  .section-title { font-size: clamp(38px, 10.5vw, 48px); margin-bottom: 48px; }
+  .section-tag { margin-bottom: 24px; }
+  .lead { font-size: 17px; }
+  .work-desc { font-size: 14px; }
+  .contact-link { flex-wrap: wrap; gap: 6px 16px; padding: 20px 0; }
+  .contact-link-label { flex-basis: 100%; }
+  .contact-link-arrow { position: absolute; right: 0; }
+  .contact-link { position: relative; }
+  .contact-link-value { font-size: 17px; }
+  .avail-text { font-size: 17px; }
+  .contact-availability { padding: 32px 24px; }
+}
