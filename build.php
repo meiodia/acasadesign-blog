@@ -204,7 +204,7 @@ $ll = file_get_contents($llF);
 $ll2 = $ll;
 foreach ($posts as $p) {
   $line = "- [{$p['title']}]($BASE/blog/{$p['slug']}/): {$p['description']}";
-  if (strpos($ll2, "($BASE/blog/{$p['slug']}/)") === false) $ll2 = rep('/(## Blog\n)/', "$line\n", $ll2, 1);
+  if (strpos($ll2, "($BASE/blog/{$p['slug']}/)") === false) { $eol = strpos($ll2, "\r\n") !== false ? "\r\n" : "\n"; $ll2 = rep('/(## Blog\r?\n)/', $line . $eol, $ll2, 1); }
 }
 if ($ll2 !== $ll) { writeIfChanged($llF, $ll2); logm('llms.txt atualizado'); }
 
