@@ -188,6 +188,7 @@
 @media(max-width:1100px){#fundador .founder{grid-template-columns:280px minmax(0,1fr);gap:48px}#fundador .founder-stats{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;border-left:0;padding-left:0;border-top:1px solid rgba(12,11,9,.18);padding-top:40px;gap:32px 56px}#fundador .founder-quote{flex-basis:100%}}
 @media(max-width:768px){#fundador .founder{grid-template-columns:1fr}#fundador .founder-stats{gap:28px 40px}#fundador .founder-stats dt{font-size:56px}#fundador .founder-stats div{flex:1 1 40%}#fundador .founder-quote{font-size:19px}}
 </style>
+  <link rel="preload" as="image" href="assets/img/casa-3d.webp" type="image/webp" fetchpriority="high">
 </head>
 <body class="home">
 
@@ -206,6 +207,7 @@
 <main id="main">
 
 <section id="hero">
+  <script>document.getElementById('hero').classList.add('espera')</script>
   <style>
     /* Logo horizontal no topo: a base da casa e a linha de base do lettering coincidem (o sorriso desce abaixo dela) */
     body.home nav.site-nav .nav-logo{opacity:1;pointer-events:auto;align-items:flex-end}
@@ -218,29 +220,35 @@
       display:block;min-height:max(100vh,680px);padding:0;text-align:left}
     #hero .hero-inner{position:absolute;inset:78px 0 0;display:block}
     #hero .hero-brand{position:absolute;z-index:3;left:var(--hx);top:52%;height:var(--hh);aspect-ratio:851/1300;transform:translate(-50%,-50%);pointer-events:none}
-    #hero .hero-logo--3d{width:100%;height:100%;opacity:0;animation:casaIn 2.4s var(--ease) .15s forwards}
+    #hero .hero-logo--3d{width:100%;height:100%;opacity:1;animation:casaIn 2.3s var(--sai) .1s backwards,surge 1.4s ease-in-out .1s backwards}
     #hero .hero-title{position:static;margin:0;font-size:var(--fs);font-weight:900;line-height:1;letter-spacing:-.045em;color:var(--text)}
     #hero .w{position:absolute;z-index:1;white-space:nowrap;overflow:hidden;padding:.12em 0 .24em}
-    #hero .w>span{display:inline-block;animation:2.2s var(--ease) var(--d,.6s) both}
+    #hero .w>span{display:inline-block;animation:sairEsq 1.9s var(--sai) var(--d,1.35s) backwards,surge .9s ease-in-out var(--d,1.35s) backwards}
     #hero .w--l{-webkit-mask-image:linear-gradient(to left,transparent 0,transparent .25em,#000 1.15em);mask-image:linear-gradient(to left,transparent 0,transparent .25em,#000 1.15em);left:0;right:calc(100% - var(--hx))}
-    #hero .w--l>span{animation-name:sairEsq}
+    #hero .w--l>span{animation-name:sairEsq,surge}
     #hero .w--r{-webkit-mask-image:linear-gradient(to right,transparent 0,transparent .25em,#000 1.15em);mask-image:linear-gradient(to right,transparent 0,transparent .25em,#000 1.15em);left:var(--hx);right:0;text-align:right}
-    #hero .w--r>span{animation-name:sairDir}
+    #hero .w--r>span{animation-name:sairDir,surge}
     #hero .w em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:.84em;color:var(--accent)}
     #hero .w1{top:8%;padding-left:var(--pad)}
-    #hero .w2{top:calc(8% + var(--fs) * 1.05);padding-left:calc(var(--pad) + var(--fs) * .95);--d:.8s}
-    #hero .w3{top:calc(8% + var(--fs) * .6);padding-right:calc(var(--pad) + var(--fs) * .45);--d:.95s}
-    #hero .w4{top:calc(8% + var(--fs) * 1.62);padding-right:calc(var(--pad) + var(--fs) * 1.5);--d:1.1s}
-    #hero .w5{top:calc(8% + var(--fs) * 2.5);padding-right:var(--pad);--d:1.25s}
+    #hero .w2{top:calc(8% + var(--fs) * 1.05);padding-left:calc(var(--pad) + var(--fs) * .95);--d:1.55s}
+    #hero .w3{top:calc(8% + var(--fs) * .6);padding-right:calc(var(--pad) + var(--fs) * .45);--d:1.75s}
+    #hero .w4{top:calc(8% + var(--fs) * 1.62);padding-right:calc(var(--pad) + var(--fs) * 1.5);--d:1.95s}
+    #hero .w5{top:calc(8% + var(--fs) * 2.5);padding-right:var(--pad);--d:2.15s}
     #hero .hero-side{position:absolute;z-index:4}
-    #hero .hero-side--l{left:calc(var(--pad) + var(--fs) * .98);top:calc(8% + var(--fs) * 2.42);width:min(23.5vw,400px);animation:notaEsq 1.8s var(--ease) 1.6s backwards,flutua 8s ease-in-out -3s infinite alternate;--fy:7px}
-    #hero .hero-side--r{right:var(--pad);top:calc(8% + var(--fs) * 3.85);width:min(27vw,360px);animation:notaDir 1.8s var(--ease) 1.75s backwards,flutua 9s ease-in-out -6s infinite alternate;--fy:5px}
+    #hero .hero-side--l{left:calc(var(--pad) + var(--fs) * .98);top:calc(8% + var(--fs) * 2.42);width:min(23.5vw,400px);animation:notaEsq 1.5s var(--sai) 2.6s backwards,flutua 8s ease-in-out -3s infinite alternate;--fy:7px}
+    #hero .hero-side--r{right:var(--pad);top:calc(8% + var(--fs) * 3.85);width:min(27vw,360px);animation:notaDir 1.5s var(--sai) 2.75s backwards,flutua 9s ease-in-out -6s infinite alternate;--fy:5px}
     /* na linha do segundo botão */
-    #hero .hero-tag{position:absolute;z-index:4;left:var(--pad);top:calc(8% + var(--fs) * 3.85 + 89px);margin:0;white-space:nowrap;animation:notaEsq 1.8s var(--ease) 1.7s backwards,flutua 8.5s ease-in-out -1s infinite alternate;--fy:5px}
+    #hero .hero-tag{position:absolute;z-index:4;left:var(--pad);top:calc(8% + var(--fs) * 3.85 + 89px);margin:0;white-space:nowrap;animation:notaEsq 1.5s var(--sai) 2.75s backwards,flutua 8.5s ease-in-out -1s infinite alternate;--fy:5px}
 
     /* Flutuar: usa "translate"/"rotate", separados do "transform" da entrada e da rolagem.
        Rolagem: --p vai de 0 a 1 enquanto o hero sai da tela (script no fim da seção) */
     #hero{--p:0;--k:1}
+
+    /* Ordem da entrada (s): casa .1 | palavras 1.35 a 2.15 | fundo 2.4 | texto e botões 2.6 | rodapé 3.2.
+       Tudo fica parado no quadro zero (.espera) até a casa e as fontes carregarem. */
+    #hero{--sai:cubic-bezier(.3,.65,.2,1)}
+    #hero .hero-dots,#hero .hero-glow{transition:none;animation:surge 2.6s ease-in-out 2.4s backwards}
+    #hero.espera *{animation-play-state:paused!important}
     #hero .hero-logo--3d{will-change:transform}
     #hero .hero-brand{transform:translate(-50%,calc(-50% - var(--p) * var(--k) * 230px)) rotate(calc(var(--p) * -9deg)) scale(calc(1 + var(--p) * .14));animation:flutuaCasa 6.5s ease-in-out infinite alternate}
     #hero .w{animation:flutua 7s ease-in-out infinite alternate;--fy:8px}
@@ -263,13 +271,14 @@
     #hero .hero-btn--ghost:hover{border-color:var(--accent);color:var(--accent)}
     #hero .hero-btn:active{transform:translateY(1px)}
     #hero .hero-btn svg{width:18px;height:18px;flex:none}
-    #hero .hero-meta{bottom:28px}
+    #hero .hero-meta{bottom:28px;opacity:1;animation:surge 1.6s ease-in-out 3.2s backwards}
     #hero .hero-meta b{color:var(--text-muted);font-weight:400}
-    @keyframes casaIn{from{opacity:0;transform:translateX(100px)}35%{opacity:1}to{opacity:1;transform:none}}
-    @keyframes sairEsq{from{transform:translateX(calc(var(--fs) * 6))}to{transform:none}}
-    @keyframes sairDir{from{transform:translateX(calc(var(--fs) * -7))}to{transform:none}}
-    @keyframes sairCima{from{transform:translateY(130%)}to{transform:none}}
-    @keyframes sairBaixo{from{transform:translateY(-140%)}to{transform:none}}
+    @keyframes surge{from{opacity:0}}
+    @keyframes casaIn{from{transform:translateX(100px)}}
+    @keyframes sairEsq{from{transform:translateX(52vw)}to{transform:none}}
+    @keyframes sairDir{from{transform:translateX(-52vw)}to{transform:none}}
+    @keyframes sairCima{from{transform:translateY(55%)}to{transform:none}}
+    @keyframes sairBaixo{from{transform:translateY(-55%)}to{transform:none}}
     @keyframes notaEsq{from{opacity:0;transform:translateX(70px)}}
     @keyframes notaDir{from{opacity:0;transform:translateX(-70px)}}
     @media(max-width:1000px){body.home .nav-links{gap:22px}}
@@ -284,20 +293,21 @@
       #hero .w1,#hero .w2,#hero .w3,#hero .w4,#hero .w5{--fy:4px;animation-duration:7s;animation-delay:0s}
       #hero .w3,#hero .w4,#hero .w5{animation-delay:-3.5s;transform:translateY(calc(var(--p) * -60px))}
       #hero .w1{top:calc(var(--fs) * .2)}
-      #hero .w1>span{animation-name:sairCima}
+      #hero .w1,#hero .w3,#hero .w4,#hero .w5{overflow:visible}
+      #hero .w1>span{animation-name:sairCima,surge}
       #hero .w2{top:calc(var(--fs) * 1.12);left:var(--hx);padding:.12em var(--pad) .24em 0;text-align:right}
-      #hero .w2>span{animation-name:sairDir}
+      #hero .w2>span{animation-name:sairDir,surge}
       #hero .w3{text-align:left;top:calc(var(--fs) * .92 + var(--hh));padding-left:var(--pad)}
       #hero .w4,#hero .w5{top:calc(var(--fs) * 1.92 + var(--hh));font-size:.88em}
       #hero .w4{padding-right:calc(var(--pad) + var(--fs) * 3.95)}
-      #hero .w3>span,#hero .w4>span,#hero .w5>span{animation-name:sairBaixo}
+      #hero .w3>span,#hero .w4>span,#hero .w5>span{animation-name:sairBaixo,surge}
       #hero .hero-side{position:static;width:auto}
       #hero .hero-side--l{order:1;margin-top:20px}
       #hero .hero-side--r{order:3;margin-top:18px}
       #hero .hero-meta{display:none}
     }
     @media(min-width:600px) and (max-width:900px){#hero{padding-top:88px}}
-    @media(prefers-reduced-motion:reduce){#hero .hero-logo--3d,#hero .w>span,#hero .hero-side,#hero .hero-tag,#hero .hero-brand,#hero .w{animation:none;opacity:1}}
+    @media(prefers-reduced-motion:reduce){#hero .hero-logo--3d,#hero .w>span,#hero .hero-side,#hero .hero-tag,#hero .hero-brand,#hero .w,#hero .hero-dots,#hero .hero-glow,#hero .hero-meta{animation:none}}
   </style>
   <div class="hero-glow" aria-hidden="true"></div>
   <canvas class="hero-dots" aria-hidden="true" data-src="assets/img/chama.svg"></canvas>
@@ -327,6 +337,12 @@
     <span>Remoto · BR &amp; exterior</span>
   </div>
   <script>
+  /* Solta a entrada quando a casa e as fontes estão prontas; no máximo em 2,5 s, para nunca travar */
+  (function(){var h=document.getElementById('hero'),img=h.querySelector('.hero-logo--3d'),t;
+    function solta(){clearTimeout(t);requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.remove('espera')})})}
+    t=setTimeout(solta,2500);
+    var casa=img.decode?img.decode().catch(function(){}):0,letras=document.fonts?document.fonts.ready:0;
+    Promise.all([casa,letras]).then(solta,solta)})();
   /* Rolagem do hero: --p persegue a posição com atraso, para o movimento sair macio */
   (function(){var h=document.getElementById('hero');if(!h||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     var p=0,raf=0,last=0;
