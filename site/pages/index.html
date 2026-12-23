@@ -107,6 +107,30 @@
 #servicos{background:var(--bg2)}
 #faq{background:var(--bg)}
 #contato{background:var(--bg2)}
+/* Estúdio: princípios em rolagem lateral no mobile, mesmo padrão da timeline do processo */
+#estudio .es-foot{display:none}
+@media(max-width:768px){
+  #estudio{overflow:hidden}
+  #estudio .principles{display:flex;gap:0;margin:56px calc(-1*var(--pad)) 0;padding:4px var(--pad) 8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #estudio .principles::-webkit-scrollbar{display:none}
+  #estudio .principle{position:relative;flex:0 0 78%;scroll-snap-align:start;background:none;padding:52px 24px 0 0;opacity:1;transform:none;transition:opacity .35s ease}
+  #estudio .principle:last-child{flex-basis:calc(78% + var(--pad));padding-right:var(--pad)}
+  #estudio .principle::before,#estudio .principle::after{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:var(--border)}
+  #estudio .principle:last-child::before,#estudio .principle:last-child::after{right:var(--pad)}
+  #estudio .principle::after{top:0;width:18px;height:18px;right:auto;border-radius:50%;box-sizing:border-box;border:2px solid var(--accent);background:var(--bg2);transition:background .3s ease}
+  #estudio .principle:last-child::after{right:auto}
+  #estudio .principle.on::after{background:var(--accent)}
+  #estudio .principles.js .principle:not(.on){opacity:.42}
+  #estudio .principle .n{font-size:11px;letter-spacing:.16em;margin-bottom:18px}
+  #estudio .principle h3{font-size:32px;font-weight:900;letter-spacing:-.04em;line-height:1;margin-bottom:16px}
+  #estudio .principle p{font-size:15px;line-height:1.7;max-width:32ch}
+  #estudio .es-foot{display:flex;align-items:center;gap:16px;margin-top:40px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  #estudio .es-count b{font-weight:400}
+  #estudio .es-bar{flex:1;height:2px;background:var(--border);overflow:hidden}
+  #estudio .es-bar i{display:block;height:100%;background:var(--accent);transform:scaleX(.333);transform-origin:left}
+  #estudio .es-swipe{color:var(--text-muted)}
+}
+@media(prefers-reduced-motion:reduce){#estudio .principle,#estudio .principle::after{transition:none!important}}
 /* Fundador em creme */
 #fundador{background:#efe8da;color:#0c0b09}
 #fundador .section-tag{color:#b8360f}
@@ -373,6 +397,18 @@
     <div class="principle reveal"><div class="n">02</div><h3>Craft sem atalho</h3><p>Tipografia, ritmo, motion e detalhe tratados com o mesmo cuidado que a arquitetura do produto.</p></div>
     <div class="principle reveal"><div class="n">03</div><h3>Do conceito ao código</h3><p>Entregamos o que vai ao ar, não só o layout. IA e Design-to-Code para ganhar velocidade sem perder qualidade.</p></div>
   </div>
+  <div class="es-foot" aria-hidden="true"><span class="es-count"><b>01</b> / 03</span><span class="es-bar"><i></i></span><span class="es-swipe">Arraste</span></div>
+  <script>
+  (()=>{const s=document.getElementById('estudio'),t=s.querySelector('.principles'),bar=s.querySelector('.es-bar i'),cnt=s.querySelector('.es-count b'),st=[...t.children];let touched=false;t.classList.add('js');
+  const upd=()=>{const max=t.scrollWidth-t.clientWidth;if(max<=4){st.forEach(el=>el.classList.add('on'));return}
+    const p=Math.min(1,Math.max(0,t.scrollLeft/max)),o=st[0].offsetLeft;let k=0,d=1e9;st.forEach((el,j)=>{const dd=Math.abs(el.offsetLeft-o-t.scrollLeft);if(dd<d){d=dd;k=j}});if(p>.98)k=st.length-1;
+    bar.style.transform='scaleX('+(1/3+2/3*p)+')';st.forEach((el,j)=>el.classList.toggle('on',j===k));cnt.textContent=String(k+1).padStart(2,'0')};
+  t.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);
+  ['pointerdown','touchstart','wheel'].forEach(e=>t.addEventListener(e,()=>{touched=true},{passive:true}));upd();
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const io=new IntersectionObserver(e=>{if(!e[0].isIntersecting)return;io.disconnect();if(t.scrollWidth-t.clientWidth<=4)return;
+    setTimeout(()=>{if(touched)return;t.scrollTo({left:st[1].offsetLeft-st[0].offsetLeft,behavior:'smooth'});setTimeout(()=>{if(!touched)t.scrollTo({left:0,behavior:'smooth'})},1300)},900)},{threshold:.6});io.observe(t)})();
+  </script>
 </section>
 
 <section id="projetos">
