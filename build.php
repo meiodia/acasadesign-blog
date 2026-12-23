@@ -46,6 +46,7 @@ function writeIfChanged($path, $content) {
 }
 
 if (file_exists($REPO . '/PAUSAR')) { logm('PAUSAR encontrado: nada publicado.'); finish(0); }
+require __DIR__ . '/site.php'; // home e imagens do site; erro aqui não impede o blog
 if (!is_dir($WEB . '/blog')) fail("pasta do blog não encontrada em $WEB/blog");
 
 /* ---------- carrega posts ---------- */

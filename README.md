@@ -9,3 +9,11 @@ Fonte do blog de https://acasadesign.pro/blog/.
 - `AGENT.md`: regras do agente que escreve e publica um post por semana.
 
 **Freio de mão:** crie um arquivo `PAUSAR` na raiz para o servidor parar de publicar.
+
+## Site (home e imagens)
+
+- `site/home/<id>.html`: substitui só a `<section id="<id>">` da home. As outras seções continuam como estão no servidor.
+- `site/assets/`: copiado para `/assets/`.
+- Uma seção que está aqui deve ser editada aqui. Se for alterada no cPanel, a próxima rodada desfaz.
+- Cada mudança na home guarda antes uma cópia em `~/acasadesign-backups`, no servidor.
+- Para desfazer, reverta o commit que mudou o arquivo. Apagar o arquivo não traz a versão anterior de volta.
