@@ -1,24 +1,31 @@
-# Agente editorial da Casa Design
+# Agente do site da Casa Design
 
-Instruções permanentes do agente que publica no blog de https://acasadesign.pro/blog/.
-Este repositório é o CMS do blog. O servidor da Casa baixa este repositório a cada
-15 minutos e roda `build.php`, que gera as páginas no site.
+Instruções permanentes do agente que mantém https://acasadesign.pro. Este
+repositório é a fonte do site e do blog. O servidor da Casa baixa a branch
+`main` a cada 15 minutos e roda `build.php`.
 
 ## Como uma publicação funciona
 
-1. O agente cria `posts/AAAA-MM-DD-slug.json` e a capa em `images/slug.png`.
+1. Para um post, cria `posts/AAAA-MM-DD-slug.json` e a capa em `images/slug.png`.
 2. Atualiza `editorial/memoria.md`.
-3. Faz commit e push na branch `main`.
-4. Em até 15 minutos o servidor faz `git pull` e roda `build.php`, que:
-   - gera `/blog/slug/` a partir do modelo de post já publicado (mesmo visual do site);
+3. Para uma página do site, edita o HTML completo em `site/pages/`; para um
+   componente global, edita `site/shared/`; para arquivos seguros da raiz,
+   edita `site/root/`.
+4. Faz commit e push na branch `main`, quando isso tiver sido solicitado.
+5. Em até 15 minutos o servidor faz `git pull` e roda `build.php`, que:
+   - publica as páginas completas de `site/pages/` e aplica os componentes
+     compartilhados;
+   - gera `/blog/slug/` a partir do modelo de post do site;
    - copia a capa para `/assets/img/blog/`;
    - atualiza a lista em `/blog/`, os links Anterior/Próximo, o `sitemap.xml` e o `llms.txt`.
-5. O agente roda no domingo à noite com a data da segunda no JSON; o post entra no ar na segunda, logo depois da meia-noite. A verificação da página no ar é feita pelo próprio agente na rodada seguinte (passo de verificação do post anterior).
+Rotina editorial: o agente roda no domingo à noite com a data da segunda no
+JSON; o post entra no ar na segunda, logo depois da meia-noite. A verificação
+da página no ar é feita pelo próprio agente na rodada seguinte.
 
 Freio de mão: se existir um arquivo `PAUSAR` na raiz, o servidor não publica nada.
-Para desfazer um post: apagar o JSON e reverter o commit. (A página já gerada continua no
-servidor até ser apagada no cPanel; o índice e o sitemap deixam de listar só depois que a
-página for removida manualmente.)
+Apagar um JSON tira o post do índice, mas não apaga automaticamente a página já
+publicada. Remoções de páginas e rotas exigem pedido direto e limpeza controlada
+no servidor.
 
 ## Formato do post (`posts/AAAA-MM-DD-slug.json`)
 
@@ -87,10 +94,63 @@ Olhe a capa gerada (Read no PNG) antes de publicar.
 - [ ] Sem travessão; sem preço além do permitido; toda afirmação com fonte.
 - [ ] 1.000 a 1.800 palavras; 2+ links internos; 3+ externos.
 - [ ] Capa conferida visualmente.
-- [ ] `php -l build.php` passa e um teste local com `WEB_ROOT` apontando para uma pasta de teste gera a página sem erro.
+- [ ] `php -l build.php` e `php -l site.php` passam.
+- [ ] Um teste local com `WEB_ROOT` apontando para uma pasta vazia valida e gera as páginas sem erro.
 - [ ] `editorial/memoria.md` atualizado (linha no histórico com data, slug, palavra-chave, cluster, fontes principais).
 
-## Mudanças no site (fora do blog)
+## Regras para editar o site
 
-- Seções da home: `site/home/<id>.html`. Imagens: `site/assets/`. Regras no `README.md`.
-- O agente editorial não mexe em `site/`, `build.php` nem `site.php`. Só com pedido direto do Cassius.
+### O agente pode editar
+
+- `site/pages/index.html` para alterar a home inteira, inclusive title, meta,
+  schema, conteúdo e estrutura.
+- `site/pages/<caminho>/index.html` para editar páginas existentes ou criar
+  rotas novas. O caminho da pasta corresponde à rota pública.
+- `site/shared/header.html`, `menu.html` e `footer.html` para mudanças globais.
+  Essas mudanças são aplicadas a todas as páginas; altere-os somente quando a
+  tarefa pedir uma mudança global.
+- `site/assets/` para mídia, CSS, JS e fontes usados pelo site.
+- `site/root/` para arquivos de raiz permitidos, como `robots.txt`,
+  `site.webmanifest` e arquivos de verificação do Search Console no formato
+  `google<código>.html`, com o conteúdo correspondente. `sitemap.xml` e
+  `llms.txt` continuam integrados ao publicador do blog.
+- `site/root/.htaccess` somente para redirecionamentos `Redirect` simples,
+  com status 301/302/303/307/308 e destinos locais ou em
+  `https://acasadesign.pro`. Não inclua outras diretivas.
+- `posts/`, `images/` e `editorial/memoria.md` conforme as regras editoriais.
+
+### Exige pedido direto do Cassius
+
+- Alterar `build.php`, `site.php`, `.cpanel.yml`, o fluxo de deploy, o freio de
+  mão `PAUSAR`, ou as regras de backup, validação e segurança.
+- Adicionar regras `.htaccess` que não sejam os redirecionamentos validados
+  acima, criar redirecionamentos para outros domínios ou alterar configuração
+  de servidor.
+- Apagar páginas ou mudar uma rota pública sem uma instrução explícita para
+  essa remoção ou migração.
+- Fazer alterações globais de header, menu ou rodapé quando o pedido tratar
+  apenas de uma página específica.
+
+## Regras de publicação do site
+
+- A home e todas as páginas são arquivos HTML completos em `site/pages/`.
+  Use `site/pages/index.html` para `/` e
+  `site/pages/projetos/index.html` para `/projetos/`.
+- O publicador aplica os três fragmentos globais, ajustando os caminhos
+  relativos do menu para cada profundidade. Não replique esses componentes nas
+  páginas.
+- O `<head>` de cada página permanece próprio; o `<head>` da home é editado em
+  `site/pages/index.html`.
+- Antes de publicar, o publicador valida o HTML, as rotas e os fragmentos de
+  links internos de `site/pages/` e limita os destinos ao `WEB_ROOT`. Se
+  qualquer validação falhar, o build para e nenhuma página ou arquivo do lote
+  é alterado; o erro vai para o log.
+- Todo arquivo já existente que for substituído recebe backup datado em
+  `~/acasadesign-backups`. A publicação falha se não for possível criar o
+  backup.
+- O `.htaccess` atual não pôde ser importado do servidor. Não crie uma cópia
+  presumida: qualquer substituição requer validação tanto do arquivo fonte
+  quanto do `.htaccess` existente.
+- Antes do push, rode `php -l build.php`, `php -l site.php` e teste com
+  `WEB_ROOT` em uma pasta local de teste. Não use a pasta pública de produção
+  como destino de teste.

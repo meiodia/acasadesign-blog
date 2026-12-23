@@ -38,15 +38,94 @@ function rep($pattern, $value, $subject, $limit = -1) {
   return preg_replace_callback($pattern, function ($m) use ($value) { return (isset($m[1]) ? $m[1] : '') . $value; }, $subject, $limit);
 }
 function writeIfChanged($path, $content) {
+  global $WEB;
+  $root = realpath($WEB);
+  $prefix = $root === false ? '' : rtrim($root, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
+  $path = str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $path);
+  if ($prefix === '' || strpos($path, $prefix) !== 0) fail('caminho de publicação fora de WEB_ROOT: ' . $path);
+  $relative = substr($path, strlen($prefix));
+  $parts = explode(DIRECTORY_SEPARATOR, $relative);
+  if ($relative === '' || in_array('', $parts, true) || in_array('.', $parts, true) || in_array('..', $parts, true)) {
+    fail('caminho de publicação inválido: ' . $path);
+  }
+
+  $directory = $root;
+  for ($i = 0; $i < count($parts) - 1; $i++) {
+    $directory .= DIRECTORY_SEPARATOR . $parts[$i];
+    if (is_link($directory)) fail('diretório de publicação é link simbólico: ' . $directory);
+    if (!is_dir($directory) && !@mkdir($directory, 0755)) fail('não foi possível criar diretório: ' . $directory);
+    $realDirectory = realpath($directory);
+    if ($realDirectory === false || strpos($realDirectory . DIRECTORY_SEPARATOR, $prefix) !== 0) {
+      fail('diretório de publicação fora de WEB_ROOT: ' . $directory);
+    }
+  }
+
+  if (is_link($path) || (file_exists($path) && !is_file($path))) fail('destino de publicação inválido: ' . $path);
   if (is_file($path) && file_get_contents($path) === $content) return false;
-  if (!is_dir(dirname($path))) mkdir(dirname($path), 0755, true);
-  file_put_contents($path . '.tmp', $content);
-  rename($path . '.tmp', $path);
+  if (is_file($path)) {
+    $old = file_get_contents($path);
+    if ($old === false) fail('não foi possível ler o arquivo anterior: ' . $path);
+    $home = getenv('HOME');
+    $homeReal = $home ? realpath($home) : false;
+    if ($homeReal === false) fail('HOME indisponível; não é possível criar backup para ' . $relative);
+    $backupRoot = $homeReal . '/acasadesign-backups';
+    if (is_link($backupRoot)) fail('a pasta de backups é link simbólico: ' . $backupRoot);
+    if (!is_dir($backupRoot) && !@mkdir($backupRoot, 0700)) fail('não foi possível criar a pasta de backups: ' . $backupRoot);
+    $backupReal = realpath($backupRoot);
+    if ($backupReal === false || strpos($backupReal . DIRECTORY_SEPARATOR, $homeReal . DIRECTORY_SEPARATOR) !== 0 ||
+        strpos($backupReal . DIRECTORY_SEPARATOR, $root . DIRECTORY_SEPARATOR) === 0) {
+      fail('a pasta de backups precisa ficar em HOME e fora de WEB_ROOT');
+    }
+    $backupName = date('Y-m-d-His') . '-' . substr(hash('sha256', $relative), 0, 16) . '-' . basename($relative) . '.bak';
+    $backupPath = $backupReal . DIRECTORY_SEPARATOR . $backupName;
+    $suffix = 0;
+    while (file_exists($backupPath)) {
+      $suffix++;
+      $backupPath = $backupReal . DIRECTORY_SEPARATOR . $backupName . '.' . $suffix;
+    }
+    $backupHandle = @fopen($backupPath, 'xb');
+    if ($backupHandle === false) fail('não foi possível criar backup de ' . $relative);
+    $offset = 0;
+    $length = strlen($old);
+    while ($offset < $length) {
+      $written = fwrite($backupHandle, substr($old, $offset));
+      if ($written === false || $written === 0) {
+        fclose($backupHandle);
+        @unlink($backupPath);
+        fail('backup incompleto; arquivo não alterado: ' . $relative);
+      }
+      $offset += $written;
+    }
+    fflush($backupHandle);
+    fclose($backupHandle);
+    @chmod($backupPath, 0600);
+    if (filesize($backupPath) !== $length) {
+      @unlink($backupPath);
+      fail('backup inválido; arquivo não alterado: ' . $relative);
+    }
+  }
+
+  $temporary = $path . '.tmp.' . getmypid() . '.' . bin2hex(random_bytes(6));
+  $written = @file_put_contents($temporary, $content, LOCK_EX);
+  if ($written === false || $written !== strlen($content)) {
+    @unlink($temporary);
+    fail('não foi possível gravar arquivo temporário: ' . $relative);
+  }
+  $mode = is_file($path) ? (fileperms($path) & 0777) : 0644;
+  @chmod($temporary, $mode);
+  if (!@rename($temporary, $path)) {
+    @unlink($temporary);
+    fail('não foi possível substituir arquivo: ' . $relative);
+  }
   return true;
 }
 
 if (file_exists($REPO . '/PAUSAR')) { logm('PAUSAR encontrado: nada publicado.'); finish(0); }
-require __DIR__ . '/site.php'; // home e imagens do site; erro aqui não impede o blog
+$WEB_REAL = realpath($WEB);
+if ($WEB_REAL === false || !is_dir($WEB_REAL)) fail("WEB_ROOT não é uma pasta acessível: $WEB");
+$WEB = $WEB_REAL;
+$sitePublished = require __DIR__ . '/site.php';
+if ($sitePublished === false) fail('site inválido; publicação interrompida antes do blog');
 if (!is_dir($WEB . '/blog')) fail("pasta do blog não encontrada em $WEB/blog");
 
 /* ---------- carrega posts ---------- */

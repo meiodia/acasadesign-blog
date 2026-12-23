@@ -1,0 +1,61 @@
+User-agent: *
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: Applebot
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: CCBot
+Allow: /
+Disallow: /cgi-bin/
+
+Sitemap: https://acasadesign.pro/sitemap.xml

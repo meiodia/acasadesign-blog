@@ -1,0 +1,51 @@
+# Casa Design
+
+> Estúdio de branding em Belo Horizonte. Identidade visual, brand design, criação de sites e produtos digitais com o repertório de quem desenhou para iFood, Inter e Hotmart.
+
+## Sobre
+- Nome: Casa Design
+- Tipo: estúdio de branding, brand design e criação de sites
+- Localização: Belo Horizonte, Minas Gerais, Brasil
+- Atende: empresas e marcas em Belo Horizonte e em todo o Brasil
+- Fundador e diretor de design: Cassius Fraga (https://acasadesign.pro/#fundador)
+- Site: https://acasadesign.pro/
+- Contato: cassiusfraga@gmail.com · +5531998923077
+- Redes: https://www.instagram.com/a.casa.design/, https://www.behance.net/meiodia, https://linkedin.com/in/cassiusfraga
+
+## Serviços
+- Branding e identidade visual: Brand design, logotipo, sistema de identidade visual e direção de arte.
+- Criação de sites: Sites institucionais, portfólios e landing pages com design autoral e SEO.
+- Design de produto digital: UX e UI de apps e plataformas, com pesquisa e protótipos.
+- Design system: Bibliotecas de componentes, tokens e documentação.
+- IA & Design: Fluxos de design com IA e pipelines Design-to-Code.
+- Consultoria de design: Estratégia de design, DesignOps e mentoria.
+
+## Projetos
+- [Fatia](https://acasadesign.pro/projetos/fatia/): Um app de finanças pessoais que mostra quanto sobra até o próximo salário, centavo por centavo. Product design feito com IA, do conceito às telas em modo claro e escuro.
+- [Xingu4H Patient](https://acasadesign.pro/projetos/xingu4h-patient/): Um app para o paciente organizar consultas, tratamentos, medicamentos e atividades num só lugar. Do entendimento ao handoff em quatro semanas.
+- [Newfrut](https://acasadesign.pro/projetos/newfrut/): Embalagem do suco de laranja integral Newfrut: lettering manual, ilustração e cor para destacar um produto 100% natural na gôndola.
+- [Junta Junta](https://acasadesign.pro/projetos/junta-junta/): Marca e app para vaquinhas entre amigos: criar uma junta, chamar a turma e acompanhar cada contribuição até a meta.
+- [Bravos](https://acasadesign.pro/projetos/bravos/): Identidade visual para um festival de churrasco: lettering rústico, textura e a atmosfera do fogo de chão.
+- [Ookini](https://acasadesign.pro/projetos/ookini/): Logotipo da Ookini: símbolo floral de inspiração japonesa e lettering de traço manual.
+- [Doodling](https://acasadesign.pro/projetos/doodling/): Coleção de ilustrações desenhadas à mão e organizadas em padrão: caveiras, mãos, cactos, raios e outros símbolos da cultura pop.
+
+## Perguntas frequentes
+- O que a Casa Design faz? Somos um estúdio de branding em Belo Horizonte. Criamos identidade visual, brand design, sites e produtos digitais, do conceito ao que vai ao ar.
+- Quanto custa criar uma identidade visual? Projetos de identidade visual começam em R$ 8.000, com logotipo, cores, tipografia, elementos de apoio e manual de marca. O valor final depende do escopo, como aplicações, naming ou redesign. Depois da primeira conversa, você recebe uma proposta com escopo, prazo e investimento definidos.
+- Vocês entregam o site pronto ou só o layout? Entregamos o site pronto para ir ao ar, com design autoral, SEO e código. Se você já tem um time de desenvolvimento, entregamos o layout com handoff completo.
+- Já tenho uma marca. Vocês fazem só o site? Sim. Partimos da sua identidade atual e desenhamos o site em cima dela. Se a marca precisar de ajustes para funcionar bem no digital, sugerimos antes de começar.
+- Vocês atendem só em Belo Horizonte? O estúdio fica em BH, mas atendemos empresas de todo o Brasil de forma remota. Para clientes de Belo Horizonte, as reuniões também podem ser presenciais.
+
+## Blog
+- [Quanto custa uma identidade visual em 2027 (e o que entra no preço)](https://acasadesign.pro/blog/quanto-custa-identidade-visual/): Faixas de preço reais de identidade visual no Brasil, o que entra em cada uma e como saber se o orçamento que você recebeu faz sentido.
+- [Logotipo ou identidade visual: qual a diferença e do que sua empresa precisa](https://acasadesign.pro/blog/logotipo-ou-identidade-visual/): Logotipo é uma peça. Identidade visual é o sistema que faz a marca ser reconhecida em qualquer lugar. Entenda a diferença e saiba qual contratar.
+- [Quanto custa criar um site profissional para empresa](https://acasadesign.pro/blog/quanto-custa-um-site-profissional/): Do site feito em plataforma ao site sob medida: faixas de preço reais, custos recorrentes e o que muda o valor de um site institucional.
+- [Como escolher um estúdio de branding em Belo Horizonte](https://acasadesign.pro/blog/como-escolher-estudio-de-branding-bh/): O que olhar no portfólio, quais perguntas fazer e os sinais de alerta na hora de contratar um estúdio de branding ou identidade visual em BH.
+- [Quando tudo parece automatizável, o que sobra pra uma marca?](https://acasadesign.pro/blog/o-que-sobra-pra-uma-marca/): Logo em minutos, site numa tarde, texto em segundos. Se a ferramenta está ao alcance de todos, o que diferencia uma marca é o repertório.
+
+## Páginas
+- [Início](https://acasadesign.pro/): Estúdio de branding em Belo Horizonte. Identidade visual, brand design, criação de sites e produtos digitais com o repertório de quem desenhou para iFood, Inter e Hotmart.
+- [Projetos](https://acasadesign.pro/projetos/): Portfólio da Casa Design: projetos de branding, identidade visual, ilustração, sites e produtos digitais. Estúdio de design em Belo Horizonte.
+- [Blog](https://acasadesign.pro/blog/): artigos sobre branding, identidade visual e sites
+- [Diagnóstico de marca](https://acasadesign.pro/#diagnostico): quatro perguntas e uma recomendação inicial, com continuação no WhatsApp
+- [Contato](https://acasadesign.pro/#contato)
