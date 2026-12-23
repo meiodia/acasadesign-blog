@@ -62,6 +62,11 @@
 .blog-item p{margin:0;color:var(--text-muted);font-size:15px;line-height:1.7;max-width:70ch}
 .blog-item:hover h2{color:var(--accent)}
 @media(max-width:768px){.post-cta{margin:24px var(--pad) 60px;padding:28px}}
+.blog-wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:72px;align-items:start;padding:0 var(--pad) 100px}
+.blog-wrap .blog-list{max-width:none;margin:0;padding:20px 0 0}
+.blog-wrap .blog-side{position:sticky;top:110px;margin:20px 0 0;max-width:none}
+.blog-side h2{font-size:24px}
+@media(max-width:1000px){.blog-wrap{grid-template-columns:1fr;gap:48px;padding-bottom:72px}.blog-wrap .blog-side{position:static;margin:0}}
 </style>
 </head>
 <body>
@@ -80,6 +85,7 @@
   <h1 class="case-title">Blog</h1>
   <p class="lead case-summary">Branding, identidade visual e sites, sem rodeio: quanto custa, o que entra no preço e como tomar boas decisões de marca.</p>
 </header>
+<div class="blog-wrap">
 <section class="blog-list">
   <a class="blog-item" href="o-que-sobra-pra-uma-marca/"><div class="bm">23 de dezembro de 2026 · 2 min de leitura</div><h2>Quando tudo parece automatizável, o que sobra pra uma marca?</h2><p>Logo em minutos, site numa tarde, texto em segundos. Se a ferramenta está ao alcance de todos, o que diferencia uma marca é o repertório.</p></a>
   <a class="blog-item" href="como-escolher-estudio-de-branding-bh/"><div class="bm">23 de dezembro de 2026 · 2 min de leitura</div><h2>Como escolher um estúdio de branding em Belo Horizonte</h2><p>O que olhar no portfólio, quais perguntas fazer e os sinais de alerta na hora de contratar um estúdio de branding ou identidade visual em BH.</p></a>
@@ -87,7 +93,8 @@
   <a class="blog-item" href="logotipo-ou-identidade-visual/"><div class="bm">23 de dezembro de 2026 · 2 min de leitura</div><h2>Logotipo ou identidade visual: qual a diferença e do que sua empresa precisa</h2><p>Logotipo é uma peça. Identidade visual é o sistema que faz a marca ser reconhecida em qualquer lugar. Entenda a diferença e saiba qual contratar.</p></a>
   <a class="blog-item" href="quanto-custa-identidade-visual/"><div class="bm">23 de dezembro de 2026 · 3 min de leitura</div><h2>Quanto custa uma identidade visual em 2027 (e o que entra no preço)</h2><p>Faixas de preço reais de identidade visual no Brasil, o que entra em cada uma e como saber se o orçamento que você recebeu faz sentido.</p></a>
 </section>
-<aside class="post-cta"><div class="section-tag">Diagnóstico de marca</div><h2>Quer saber do que a sua marca precisa?</h2><p>Responda quatro perguntas e receba uma recomendação inicial. A conversa continua no WhatsApp, direto com o Cassius.</p><a class="btn-cta" href="../#diagnostico">Fazer o diagnóstico</a></aside>
+<aside class="post-cta blog-side"><div class="section-tag">Diagnóstico de marca</div><h2>Quer saber do que a sua marca precisa?</h2><p>Responda quatro perguntas e receba uma recomendação inicial. A conversa continua no WhatsApp, direto com o Cassius.</p><a class="btn-cta" href="../#diagnostico">Fazer o diagnóstico</a></aside>
+</div>
 
 <section id="contato">
   <div class="contact-inner">
