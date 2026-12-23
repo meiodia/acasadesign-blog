@@ -99,6 +99,63 @@
 @media(max-width:900px){#diagnostico.dgx{padding:120px var(--pad);min-height:0}#diagnostico .dgx-inner{grid-template-columns:1fr}#diagnostico .dgx-ring{left:50%;top:22%}}
 @media(prefers-reduced-motion:reduce){#diagnostico .dgx-dots,#diagnostico .dgx-ring,#diagnostico .dgx-copy,#diagnostico .dg{transform:none!important}}
 </style>
+<style id="home-rhythm">
+/* Ritmo de fundos da home */
+#repertorio{background:var(--bg);padding:56px var(--pad);border-top:1px solid var(--border)}
+#estudio{background:var(--bg2)}
+#projetos{background:var(--bg)}
+#servicos{background:var(--bg2)}
+#faq{background:var(--bg)}
+#contato{background:var(--bg2)}
+/* Fundador em creme */
+#fundador{background:#efe8da;color:#0c0b09}
+#fundador .section-tag{color:#b8360f}
+#fundador .section-tag::before{background:#b8360f}
+#fundador .lead{color:#4a453c}
+#fundador .lead strong{color:#0c0b09}
+#fundador .mono-link{color:#0c0b09;border-color:rgba(12,11,9,.25)}
+#fundador .mono-link:hover{color:#b8360f;border-color:#b8360f}
+#fundador .founder-photo{background:#ddd4c3}
+/* Processo: timeline em vermelho */
+#processo{--ink:#0c0b09;background:var(--accent);color:var(--ink);overflow:hidden}
+#processo .section-tag{color:var(--ink)}
+#processo .section-tag::before{background:var(--ink)}
+#processo .section-title{color:var(--ink);margin:0}
+#processo .section-title em{color:var(--ink)}
+#processo .pr-head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px 80px;align-items:end;margin-bottom:88px}
+#processo .pr-lede{font-size:17px;line-height:1.7;max-width:42ch;color:rgba(12,11,9,.78);margin:0}
+#processo .pr-track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+#processo .pr-step{position:relative;padding:52px 40px 0 0;opacity:0;transform:translateY(28px);transition:opacity .7s ease calc(var(--i)*.28s + .15s),transform .8s cubic-bezier(.22,1,.36,1) calc(var(--i)*.28s + .15s)}
+#processo .pr-step::before,#processo .pr-step::after{content:"";position:absolute;top:8px;left:0;right:0;height:2px;background:rgba(12,11,9,.22)}
+#processo .pr-step::after{background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.65,0,.35,1) calc(var(--i)*.28s + .3s)}
+#processo .pr-node{position:absolute;top:0;left:0;z-index:1;width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);background:var(--accent);transition:background .3s ease calc(var(--i)*.28s + .3s),transform .3s ease calc(var(--i)*.28s + .3s)}
+#processo .pr-step:last-child .pr-node{width:22px;height:22px;top:-2px}
+#processo .pr-n{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:18px;color:rgba(12,11,9,.72)}
+#processo .pr-step h3{font-size:clamp(34px,3.4vw,52px);font-weight:900;letter-spacing:-.04em;line-height:.95;margin:0 0 16px}
+#processo .pr-step p{font-size:15px;line-height:1.7;margin:0;max-width:30ch;color:rgba(12,11,9,.8)}
+#processo.in .pr-step{opacity:1;transform:none}
+#processo.in .pr-step::after{transform:scaleX(1)}
+#processo.in .pr-node{background:var(--ink);transform:scale(1.05)}
+#processo .pr-foot{display:none}
+@media(max-width:900px){#processo .pr-head{grid-template-columns:1fr;margin-bottom:56px}}
+@media(max-width:768px){
+  #processo .pr-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);margin:0 calc(-1*var(--pad));padding:4px var(--pad) 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #processo .pr-track::-webkit-scrollbar{display:none}
+  #processo .pr-step{flex:0 0 78%;scroll-snap-align:start;padding:52px 24px 0 0}
+  #processo .pr-step:last-child{flex-basis:calc(78% + var(--pad));padding-right:var(--pad)}
+  #processo .pr-step:last-child::before,#processo .pr-step:last-child::after{right:var(--pad)}
+  #processo.in .pr-step:not(.on){opacity:.42}
+  #processo.in .pr-step{transition:opacity .35s ease,transform .8s cubic-bezier(.22,1,.36,1) calc(var(--i)*.2s)}
+  #processo .pr-step.on h3{transform:none}
+  #processo .pr-step h3{font-size:40px}
+  #processo .pr-foot{display:flex;align-items:center;gap:16px;margin-top:40px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  #processo .pr-count b{font-weight:400}
+  #processo .pr-bar{flex:1;height:2px;background:rgba(12,11,9,.22);overflow:hidden}
+  #processo .pr-bar i{display:block;height:100%;background:var(--ink);transform:scaleX(.25);transform-origin:left;transition:transform .15s linear}
+  #processo .pr-swipe{color:rgba(12,11,9,.6)}
+}
+@media(prefers-reduced-motion:reduce){#processo .pr-step,#processo .pr-step::after,#processo .pr-node{transition:none!important}}
+</style>
 </head>
 <body class="home">
 
@@ -115,6 +172,7 @@
   <div class="nav-right"><a href="#contato" class="nav-cta">Quero um orçamento</a></div>
 </nav>
 <main id="main">
+
 <section id="hero">
   <style>
     #hero{align-items:stretch;justify-content:center;text-align:left;padding:140px var(--pad) 110px}
@@ -167,6 +225,17 @@
   </div>
 </section>
 
+<section id="repertorio">
+  <div class="section-tag">Repertório construído em</div>
+  <ul class="clients">
+    <li class="client"><span class="client-logo" role="img" aria-label="iFood" style="--logo:url('../img/repertorio/ifood.svg');--ratio:1.8922688378755324;--h:34px"></span></li>
+    <li class="client"><span class="client-logo" role="img" aria-label="Banco Inter" style="--logo:url('../img/repertorio/inter.svg');--ratio:3.937007874015748;--h:26px"></span></li>
+    <li class="client"><span class="client-logo" role="img" aria-label="Hotmart" style="--logo:url('../img/repertorio/hotmart.svg');--ratio:3.5;--h:30px"></span></li>
+    <li class="client"><span class="client-logo" role="img" aria-label="Contabilizei" style="--logo:url('../img/repertorio/contabilizei.svg');--ratio:6.851063829787234;--h:22px"></span></li>
+    <li class="client"><span class="client-logo" role="img" aria-label="Atma" style="--logo:url('../img/repertorio/atma.png');--ratio:2.717948717948718;--h:30px"></span></li>
+  </ul>
+</section>
+
 <section id="estudio">
   <div class="section-tag">O estúdio</div>
   <p class="manifesto reveal">Casa é onde as coisas ganham forma. <span class="dim">Somos um estúdio pequeno por escolha:</span> cada marca, site e produto passa pelas mãos de quem desenhou para <em>bancos digitais</em>, <em>fintechs</em> e o maior app de delivery da América Latina.</p>
@@ -176,9 +245,6 @@
     <div class="principle reveal"><div class="n">03</div><h3>Do conceito ao código</h3><p>Entregamos o que vai ao ar, não só o layout. IA e Design-to-Code para ganhar velocidade sem perder qualidade.</p></div>
   </div>
 </section>
-
-
-<div class="divider"></div>
 
 <section id="projetos">
   <div class="works-head">
@@ -255,8 +321,6 @@
     </a>
   </div>
 </section>
-
-<div class="divider"></div>
 
 <section id="servicos">
 <style>
@@ -337,44 +401,33 @@ root.classList.add('js');set(items[0]);
 </script>
 </section>
 
-<section id="processo">
-  <div class="section-tag">Como trabalhamos</div>
-  <h2 class="section-title">Um processo <em>claro</em>, sem mistério</h2>
-  <div class="process">
-    <div class="step reveal"><div class="n">01 · Imersão</div><h3>Entender</h3><p>Conversa, objetivos, referências e restrições. Saímos com escopo, prazo e investimento definidos.</p></div>
-    <div class="step reveal"><div class="n">02 · Direção</div><h3>Definir</h3><p>Conceito, arquitetura e direção visual validados antes de ir para o detalhe.</p></div>
-    <div class="step reveal"><div class="n">03 · Construção</div><h3>Desenhar</h3><p>Design em ciclos curtos, com entregas parciais e espaço para ajustes.</p></div>
-    <div class="step reveal"><div class="n">04 · Entrega</div><h3>Lançar</h3><p>Implementação, handoff ou código pronto, e acompanhamento depois do lançamento.</p></div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section id="faq">
-  <div class="faq-wrap">
+<section id="processo" aria-labelledby="pr-t">
+  <div class="pr-head">
     <div>
-      <div class="section-tag">Perguntas frequentes</div>
-      <h2 class="section-title">O que todo mundo <em>pergunta</em> antes de começar</h2>
+      <div class="section-tag">Como trabalhamos</div>
+      <h2 class="section-title" id="pr-t">Um processo <em>claro</em>, sem mistério</h2>
     </div>
-    <div class="faq-list">
-      <details open><summary>O que a Casa Design faz?</summary><p>Somos um estúdio de branding em Belo Horizonte. Criamos identidade visual, brand design, sites e produtos digitais, do conceito ao que vai ao ar.</p></details>
-      <details><summary>Quanto custa criar uma identidade visual?</summary><p>Projetos de identidade visual começam em R$ 8.000, com logotipo, cores, tipografia, elementos de apoio e manual de marca. O valor final depende do escopo, como aplicações, naming ou redesign. Depois da primeira conversa, você recebe uma proposta com escopo, prazo e investimento definidos.</p></details>
-      <details><summary>Vocês entregam o site pronto ou só o layout?</summary><p>Entregamos o site pronto para ir ao ar, com design autoral, SEO e código. Se você já tem um time de desenvolvimento, entregamos o layout com handoff completo.</p></details>
-      <details><summary>Já tenho uma marca. Vocês fazem só o site?</summary><p>Sim. Partimos da sua identidade atual e desenhamos o site em cima dela. Se a marca precisar de ajustes para funcionar bem no digital, sugerimos antes de começar.</p></details>
-      <details><summary>Vocês atendem só em Belo Horizonte?</summary><p>O estúdio fica em BH, mas atendemos empresas de todo o Brasil de forma remota. Para clientes de Belo Horizonte, as reuniões também podem ser presenciais.</p></details>
-    </div>
+    <p class="pr-lede">Quatro etapas, com escopo, prazo e investimento fechados antes de começar. Você sabe o que acontece em cada etapa.</p>
   </div>
-</section>
-
-<section id="repertorio" style="padding-top:0">
-  <div class="section-tag">Repertório construído em</div>
-  <ul class="clients">
-    <li class="client"><span class="client-logo" role="img" aria-label="iFood" style="--logo:url('../img/repertorio/ifood.svg');--ratio:1.8922688378755324;--h:34px"></span></li>
-    <li class="client"><span class="client-logo" role="img" aria-label="Banco Inter" style="--logo:url('../img/repertorio/inter.svg');--ratio:3.937007874015748;--h:26px"></span></li>
-    <li class="client"><span class="client-logo" role="img" aria-label="Hotmart" style="--logo:url('../img/repertorio/hotmart.svg');--ratio:3.5;--h:30px"></span></li>
-    <li class="client"><span class="client-logo" role="img" aria-label="Contabilizei" style="--logo:url('../img/repertorio/contabilizei.svg');--ratio:6.851063829787234;--h:22px"></span></li>
-    <li class="client"><span class="client-logo" role="img" aria-label="Atma" style="--logo:url('../img/repertorio/atma.png');--ratio:2.717948717948718;--h:30px"></span></li>
-  </ul>
+  <ol class="pr-track">
+    <li class="pr-step" style="--i:0"><span class="pr-node" aria-hidden="true"></span><div class="pr-n">01 · Imersão</div><h3>Entender</h3><p>Conversa, objetivos, referências e restrições. Saímos com escopo, prazo e investimento definidos.</p></li>
+    <li class="pr-step" style="--i:1"><span class="pr-node" aria-hidden="true"></span><div class="pr-n">02 · Direção</div><h3>Definir</h3><p>Conceito, arquitetura e direção visual validados antes de ir para o detalhe.</p></li>
+    <li class="pr-step" style="--i:2"><span class="pr-node" aria-hidden="true"></span><div class="pr-n">03 · Construção</div><h3>Desenhar</h3><p>Design em ciclos curtos, com entregas parciais e espaço para ajustes.</p></li>
+    <li class="pr-step" style="--i:3"><span class="pr-node" aria-hidden="true"></span><div class="pr-n">04 · Entrega</div><h3>Lançar</h3><p>Implementação, handoff ou código pronto, e acompanhamento depois do lançamento.</p></li>
+  </ol>
+  <div class="pr-foot" aria-hidden="true"><span class="pr-count"><b>01</b> / 04</span><span class="pr-bar"><i></i></span><span class="pr-swipe">Arraste</span></div>
+  <script>
+  (()=>{const s=document.getElementById('processo'),t=s.querySelector('.pr-track'),bar=s.querySelector('.pr-bar i'),cnt=s.querySelector('.pr-count b'),st=[...t.children];let touched=false;
+  const upd=()=>{const max=t.scrollWidth-t.clientWidth;if(max<=4){st.forEach(li=>li.classList.add('on'));return}
+    const p=Math.min(1,Math.max(0,t.scrollLeft/max)),o=st[0].offsetLeft;let k=0,d=1e9;st.forEach((li,j)=>{const dd=Math.abs(li.offsetLeft-o-t.scrollLeft);if(dd<d){d=dd;k=j}});if(p>.98)k=st.length-1;
+    bar.style.transform='scaleX('+(.25+.75*p)+')';st.forEach((li,j)=>li.classList.toggle('on',j===k));cnt.textContent=String(k+1).padStart(2,'0')};
+  t.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);
+  ['pointerdown','touchstart','wheel'].forEach(e=>t.addEventListener(e,()=>{touched=true},{passive:true}));upd();
+  const hint=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const max=t.scrollWidth-t.clientWidth;if(max<=4)return;
+    setTimeout(()=>{if(touched)return;t.scrollTo({left:st[1].offsetLeft-st[0].offsetLeft,behavior:'smooth'});setTimeout(()=>{if(!touched)t.scrollTo({left:0,behavior:'smooth'})},1300)},1400)};
+  if(!('IntersectionObserver' in window)){s.classList.add('in');return}
+  const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){s.classList.add('in');io.disconnect();hint()}},{threshold:.35});io.observe(s)})();
+  </script>
 </section>
 
 <section id="fundador">
@@ -394,9 +447,6 @@ root.classList.add('js');set(items[0]);
   </div>
 </section>
 
-
-<div class="divider"></div>
-
 <section id="diagnostico" class="dgx" aria-labelledby="dgx-t">
   <div class="dgx-ring" data-par="-0.25" aria-hidden="true"></div>
   <canvas class="diag-dots dgx-dots" data-par="-0.12" data-src="assets/img/chama.svg" aria-hidden="true"></canvas>
@@ -408,6 +458,22 @@ root.classList.add('js');set(items[0]);
       <div class="dgx-stats"><span><b>4</b>perguntas</span><span><b>2 min</b>para responder</span><span><b>0</b>cadastro</span></div>
     </div>
     <div class="dg" id="dg" data-par="0.05" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="faq-wrap">
+    <div>
+      <div class="section-tag">Perguntas frequentes</div>
+      <h2 class="section-title">O que todo mundo <em>pergunta</em> antes de começar</h2>
+    </div>
+    <div class="faq-list">
+      <details open><summary>O que a Casa Design faz?</summary><p>Somos um estúdio de branding em Belo Horizonte. Criamos identidade visual, brand design, sites e produtos digitais, do conceito ao que vai ao ar.</p></details>
+      <details><summary>Quanto custa criar uma identidade visual?</summary><p>Projetos de identidade visual começam em R$ 8.000, com logotipo, cores, tipografia, elementos de apoio e manual de marca. O valor final depende do escopo, como aplicações, naming ou redesign. Depois da primeira conversa, você recebe uma proposta com escopo, prazo e investimento definidos.</p></details>
+      <details><summary>Vocês entregam o site pronto ou só o layout?</summary><p>Entregamos o site pronto para ir ao ar, com design autoral, SEO e código. Se você já tem um time de desenvolvimento, entregamos o layout com handoff completo.</p></details>
+      <details><summary>Já tenho uma marca. Vocês fazem só o site?</summary><p>Sim. Partimos da sua identidade atual e desenhamos o site em cima dela. Se a marca precisar de ajustes para funcionar bem no digital, sugerimos antes de começar.</p></details>
+      <details><summary>Vocês atendem só em Belo Horizonte?</summary><p>O estúdio fica em BH, mas atendemos empresas de todo o Brasil de forma remota. Para clientes de Belo Horizonte, as reuniões também podem ser presenciais.</p></details>
+    </div>
   </div>
 </section>
 
@@ -429,6 +495,7 @@ root.classList.add('js');set(items[0]);
     </div>
   </div>
 </section>
+
 </main>
 <script src="assets/js/hero-embers.js?v=e8828d4d" defer></script>
 
