@@ -359,3 +359,6 @@ footer.site-footer .foot-social:hover { color: var(--accent); }
 @media (max-width: 360px) {
   .nav-cta { padding: 8px 10px; letter-spacing: .06em; }
 }
+
+/* Mobile: sem lettering no nav; a casinha entra só ao rolar */
+@media (max-width: 768px) { .nav-logo .nav-wordmark { display: none; } }
