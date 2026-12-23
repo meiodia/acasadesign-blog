@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - export WEB_ROOT=/home/acasadesignpro/public_html
+    - /usr/local/bin/php build.php
