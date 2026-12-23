@@ -1,19 +1,19 @@
 # Agente editorial da Casa Design
 
 Instruções permanentes do agente que publica no blog de https://acasadesign.pro/blog/.
-Este repositório é o CMS do blog. O servidor da Casa baixa este repositório todo dia
-às 09:30 (horário de Brasília) e roda `build.php`, que gera as páginas no site.
+Este repositório é o CMS do blog. O servidor da Casa baixa este repositório a cada
+15 minutos e roda `build.php`, que gera as páginas no site.
 
 ## Como uma publicação funciona
 
 1. O agente cria `posts/AAAA-MM-DD-slug.json` e a capa em `images/slug.png`.
 2. Atualiza `editorial/memoria.md`.
 3. Faz commit e push na branch `main`.
-4. Às 09:30 o servidor faz `git pull` e roda `build.php`, que:
+4. Em até 15 minutos o servidor faz `git pull` e roda `build.php`, que:
    - gera `/blog/slug/` a partir do modelo de post já publicado (mesmo visual do site);
    - copia a capa para `/assets/img/blog/`;
    - atualiza a lista em `/blog/`, os links Anterior/Próximo, o `sitemap.xml` e o `llms.txt`.
-5. O agente roda no domingo à noite com a data da segunda no JSON; o post entra no ar segunda às 09:30. A verificação da página no ar é feita pelo próprio agente na rodada seguinte (passo de verificação do post anterior).
+5. O agente roda no domingo à noite com a data da segunda no JSON; o post entra no ar na segunda, logo depois da meia-noite. A verificação da página no ar é feita pelo próprio agente na rodada seguinte (passo de verificação do post anterior).
 
 Freio de mão: se existir um arquivo `PAUSAR` na raiz, o servidor não publica nada.
 Para desfazer um post: apagar o JSON e reverter o commit. (A página já gerada continua no
@@ -89,3 +89,8 @@ Olhe a capa gerada (Read no PNG) antes de publicar.
 - [ ] Capa conferida visualmente.
 - [ ] `php -l build.php` passa e um teste local com `WEB_ROOT` apontando para uma pasta de teste gera a página sem erro.
 - [ ] `editorial/memoria.md` atualizado (linha no histórico com data, slug, palavra-chave, cluster, fontes principais).
+
+## Mudanças no site (fora do blog)
+
+- Seções da home: `site/home/<id>.html`. Imagens: `site/assets/`. Regras no `README.md`.
+- O agente editorial não mexe em `site/`, `build.php` nem `site.php`. Só com pedido direto do Cassius.
