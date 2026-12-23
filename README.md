@@ -14,6 +14,7 @@ Fonte do blog de https://acasadesign.pro/blog/.
 
 - `site/home/<id>.html`: substitui só a `<section id="<id>">` da home. As outras seções continuam como estão no servidor.
 - `site/assets/`: copiado para `/assets/`.
+- `site/root/google<código>.html`: arquivo de verificação do Google Search Console, copiado para a raiz do site.
 - Uma seção que está aqui deve ser editada aqui. Se for alterada no cPanel, a próxima rodada desfaz.
 - Cada mudança na home guarda antes uma cópia em `~/acasadesign-backups`, no servidor.
 - Para desfazer, reverta o commit que mudou o arquivo. Apagar o arquivo não traz a versão anterior de volta.

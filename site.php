@@ -17,6 +17,15 @@
     }
   }
 
+  // Arquivos de verificação na raiz do site (Google Search Console): site/root/google<código>.html
+  foreach (glob($REPO . '/site/root/google*.html') ?: [] as $f) {
+    $name = basename($f);
+    if (!preg_match('/^google[0-9a-f]{6,32}\.html$/', $name)) { logm("site: nome de verificação inválido, ignorado: $name"); continue; }
+    $body = file_get_contents($f);
+    if (trim($body) !== "google-site-verification: $name") { logm("site: conteúdo de verificação inválido, ignorado: $name"); continue; }
+    if (writeIfChanged("$WEB/$name", $body)) logm("site: verificação copiada: $name");
+  }
+
   $home = "$WEB/index.html";
   $old = @file_get_contents($home);
   if (!$old) { logm('site: index.html não encontrado, home não alterada'); return; }
