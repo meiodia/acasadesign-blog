@@ -13,7 +13,7 @@ Este repositório é o CMS do blog. O servidor da Casa baixa este repositório t
    - gera `/blog/slug/` a partir do modelo de post já publicado (mesmo visual do site);
    - copia a capa para `/assets/img/blog/`;
    - atualiza a lista em `/blog/`, os links Anterior/Próximo, o `sitemap.xml` e o `llms.txt`.
-5. A verificação da página no ar acontece na tarefa de verificação (segunda, 10:17).
+5. O agente roda no domingo à noite com a data da segunda no JSON; o post entra no ar segunda às 09:30. A verificação da página no ar é feita pelo próprio agente na rodada seguinte (passo de verificação do post anterior).
 
 Freio de mão: se existir um arquivo `PAUSAR` na raiz, o servidor não publica nada.
 Para desfazer um post: apagar o JSON e reverter o commit. (A página já gerada continua no
