@@ -8,4 +8,4 @@ Para pausar, crie um arquivo `PAUSAR` na raiz. Para desfazer, reverta o commit.
 Arquivos removidos de `site/` não são apagados do servidor.
 
 O `index.html` ainda vive no servidor: para mudá-lo, crie `mudancas/AAAA-MM-DD-nome.json` com pares
-`de`/`para`. Cada `de` precisa aparecer exatamente uma vez; se um falhar, nada é aplicado.
+`de`/`para`, ou `card`/`href` para preencher o link de um card vazio. Cada `de` precisa aparecer exatamente uma vez; se um falhar, nada é aplicado.

@@ -35,9 +35,22 @@ foreach (glob("$repo/mudancas/*.json") as $m) {
   $h = file_get_contents("$web/index.html"); $t = json_decode(file_get_contents($m), true);
   if (!$h || !is_array($t)) { $log("$n: arquivo inválido"); break; }
   $ok = true;
-  foreach ($t as $k => $x) { $c = substr_count($h, $x['de']); if ($c !== 1) { $log("$n: troca $k encontrou $c trechos"); $ok = false; } }
+  foreach ($t as $k => $x) {
+    if (isset($x['card'])) { // {"card": texto do card, "href": link}: preenche o link de um card que ainda aponta para "#"
+      $c = 0;
+      $novo = preg_replace_callback('#<a\b[^>]*>(?:(?!</a>).)*</a>#s', function ($m) use ($x, &$c) {
+        if (strpos($m[0], 'work-card') === false || strpos($m[0], $x['card']) === false) return $m[0];
+        $q = preg_replace('#^<a\b([^>]*?)href="\#"([^>]*)>#', '<a$1href="' . htmlspecialchars($x['href']) . '" target="_blank" rel="noopener"$2>', $m[0], 1, $f);
+        if ($f) $c++;
+        return $f ? $q : $m[0];
+      }, $h);
+      if ($c !== 1 || !is_string($novo)) { $log("$n: card $k encontrou $c trechos"); $ok = false; } else $h = $novo;
+      continue;
+    }
+    $c = substr_count($h, $x['de']);
+    if ($c !== 1) { $log("$n: troca $k encontrou $c trechos"); $ok = false; } else $h = str_replace($x['de'], $x['para'], $h);
+  }
   if (!$ok) { $log("$n: nada alterado"); break; }
-  foreach ($t as $x) $h = str_replace($x['de'], $x['para'], $h);
   @mkdir("$bkp/$stamp", 0700, true);
   if (strlen($h) < 30000 || strpos($h, '</html>') === false || !copy("$web/index.html", "$bkp/$stamp/index.html")) { $log("$n: abortado"); break; }
   file_put_contents("$web/index.html.novo", $h); rename("$web/index.html.novo", "$web/index.html"); chmod("$web/index.html", 0644);
