@@ -1,18 +1,9 @@
 <?php
 // Publica site/ em public_html do cassiusfraga.com. Roda pelo cron, depois do git pull.
-$repo = __DIR__; $home = '/home/cassiusf'; $web = $home . '/public_html'; $bkp = $home . '/site-backups';
+$repo = __DIR__; $home = getenv('CF_HOME') ?: '/home/cassiusf'; $web = $home . '/public_html'; $bkp = $home . '/site-backups';
 $log = function ($m) { echo date('c') . ' ' . $m . "\n"; };
 if (is_file("$repo/PAUSAR")) { $log('pausado'); exit; }
 if (!is_dir($web) || !is_dir("$repo/site")) { $log('pasta ausente'); exit(1); }
-if (is_file("$repo/ESPIAR")) {
-  $h = file("$web/index.html"); $o = ''; $in = false;
-  foreach ($h as $n => $l) {
-    if (strpos($l, 'works-grid') !== false && strpos($l, '<') !== false) $in = true;
-    if ($in || preg_match('/works-grid|\.work-|fatia|xingu|informe|home ?broker|small-img|data-(en|pt)|i18n/i', $l)) $o .= ($n + 1) . ': ' . mb_substr(rtrim($l), 0, 700) . "\n";
-    if ($in && strpos($l, '</section>') !== false) $in = false;
-  }
-  file_put_contents("$bkp/trecho.txt", $o);
-}
 $plan = [];
 $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator("$repo/site", FilesystemIterator::SKIP_DOTS));
 foreach ($it as $f) {
@@ -34,4 +25,21 @@ foreach ($plan as $rel => $src) {
   @mkdir(dirname($dst), 0755, true);
   if (!copy($src, "$dst.novo") || !rename("$dst.novo", $dst)) { $log("falhou: $rel"); exit(1); }
   chmod($dst, 0644); $log("publicado: $rel");
+}
+
+// Trocas pontuais no index.html: cada arquivo de mudancas/ é aplicado uma única vez, por inteiro ou nada.
+@mkdir("$bkp/aplicadas", 0700, true);
+foreach (glob("$repo/mudancas/*.json") as $m) {
+  $n = basename($m, '.json');
+  if (is_file("$bkp/aplicadas/$n")) continue;
+  $h = file_get_contents("$web/index.html"); $t = json_decode(file_get_contents($m), true);
+  if (!$h || !is_array($t)) { $log("$n: arquivo inválido"); break; }
+  $ok = true;
+  foreach ($t as $k => $x) { $c = substr_count($h, $x['de']); if ($c !== 1) { $log("$n: troca $k encontrou $c trechos"); $ok = false; } }
+  if (!$ok) { $log("$n: nada alterado"); break; }
+  foreach ($t as $x) $h = str_replace($x['de'], $x['para'], $h);
+  @mkdir("$bkp/$stamp", 0700, true);
+  if (strlen($h) < 30000 || strpos($h, '</html>') === false || !copy("$web/index.html", "$bkp/$stamp/index.html")) { $log("$n: abortado"); break; }
+  file_put_contents("$web/index.html.novo", $h); rename("$web/index.html.novo", "$web/index.html"); chmod("$web/index.html", 0644);
+  touch("$bkp/aplicadas/$n"); $log("$n: aplicado");
 }

@@ -1,0 +1,30 @@
+[
+ {
+  "de": "https://www.behance.net/gallery/259997971/Fatia-Financeira-App-Product-Design-IA",
+  "para": "https://www.behance.net/gallery/260436245/Fatia-App-de-financas-pessoais-UXUI-e-identidade"
+ },
+ {
+  "de": "<img class=\"work-img\" src=\"img-fatia.webp\" alt=\"Fatia Financeira App\" />",
+  "para": "<img class=\"work-img\" src=\"img-fatia-3d.webp\" alt=\"Fatia, app de finanças pessoais\" />"
+ },
+ {
+  "de": "data-i18n-html=\"work5.title\">Fatia<br>Financeira</h3>",
+  "para": "data-i18n-html=\"work5.title\">Fatia</h3>"
+ },
+ {
+  "de": "<a href=\"https://www.behance.net/gallery/228297631/iFood-3D-ICONS\" target=\"_blank\" class=\"work-card\">",
+  "para": "<a href=\"https://www.behance.net/gallery/260430873/Junta-App-de-vaquinhas-UXUI-e-identidade\" target=\"_blank\" rel=\"noopener\" class=\"work-card\">\n        <img class=\"work-img\" src=\"img-junta.webp\" alt=\"Junta, app de vaquinhas\" loading=\"lazy\" decoding=\"async\" />\n        <div class=\"work-arrow\">↗</div>\n        <div class=\"work-content\">\n          <div class=\"work-tag\" data-i18n=\"work6.tag\">Junta · 2026 · UX/UI &amp; Branding</div>\n          <h3 class=\"work-title\" data-i18n=\"work6.title\">Junta</h3>\n          <p class=\"work-desc\" data-i18n=\"work6.desc\">Group-funding app where each person is a slice of the ring. Brand, 3D illustration, interface and motion.</p>\n        </div>\n      </a>\n      <a href=\"https://www.behance.net/gallery/228297631/iFood-3D-ICONS\" target=\"_blank\" class=\"work-card\">"
+ },
+ {
+  "de": "<a href=\"https://www.behance.net/gallery/143465025/Informe-de-rendimentos\" target=\"_blank\" class=\"work-card small-img\">",
+  "para": "<a href=\"https://www.behance.net/gallery/260393771/Casa-Design-marca-e-site\" target=\"_blank\" rel=\"noopener\" class=\"work-card\">\n        <img class=\"work-img\" src=\"img-casa-design.webp\" alt=\"Casa Design, marca e site\" loading=\"lazy\" decoding=\"async\" />\n        <div class=\"work-arrow\">↗</div>\n        <div class=\"work-content\">\n          <div class=\"work-tag\" data-i18n=\"work7.tag\">Casa Design · 2026 · Branding &amp; Web</div>\n          <h3 class=\"work-title\" data-i18n=\"work7.title\">Casa Design</h3>\n          <p class=\"work-desc\" data-i18n=\"work7.desc\">Brand and website for my own studio: logo, 3D house, visual system and acasadesign.pro.</p>\n        </div>\n      </a>\n      <a href=\"https://www.behance.net/gallery/143465025/Informe-de-rendimentos\" target=\"_blank\" class=\"work-card small-img\">"
+ },
+ {
+  "de": "'work5.tag': 'Fatia · 2026 · Fintech · Product Design & AI', 'work5.title': 'Fatia<br>Financeira',",
+  "para": "'work6.tag': 'Junta · 2026 · UX/UI & Branding', 'work6.title': 'Junta',\n        'work6.desc': 'Group-funding app where each person is a slice of the ring. Brand, 3D illustration, interface and motion.',\n        'work7.tag': 'Casa Design · 2026 · Branding & Web', 'work7.title': 'Casa Design',\n        'work7.desc': 'Brand and website for my own studio: logo, 3D house, visual system and acasadesign.pro.',\n        'work5.tag': 'Fatia · 2026 · Fintech · Product Design & AI', 'work5.title': 'Fatia',"
+ },
+ {
+  "de": "'work5.tag': 'Fatia · 2026 · Fintech · Product Design e IA', 'work5.title': 'Fatia<br>Financeira',",
+  "para": "'work6.tag': 'Junta · 2026 · UX/UI e Branding', 'work6.title': 'Junta',\n        'work6.desc': 'App de vaquinhas em que cada pessoa é uma fatia do anel. Marca, ilustração 3D, interface e motion.',\n        'work7.tag': 'Casa Design · 2026 · Branding e site', 'work7.title': 'Casa Design',\n        'work7.desc': 'Marca e site do meu próprio estúdio: logo, casa em 3D, sistema visual e o acasadesign.pro.',\n        'work5.tag': 'Fatia · 2026 · Fintech · Product Design e IA', 'work5.title': 'Fatia',"
+ }
+]
