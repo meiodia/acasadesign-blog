@@ -21,7 +21,7 @@
 - Consultoria de design: Estratégia de design, DesignOps e mentoria.
 
 ## Projetos
-- [Fatia](https://acasadesign.pro/projetos/fatia/): Case do Fatia, app de finanças pessoais: marca, UI em modo claro e escuro e um motor de cálculo que mostra quanto sobra até o próximo salário.
+- [Fatia](https://acasadesign.pro/projetos/fatia/): Case do Fatia, app de finanças pessoais: marca, 3D, interface em modo claro e escuro e motion, para mostrar quanto sobra até o próximo salário.
 - [Xingu4H Patient](https://acasadesign.pro/projetos/xingu4h-patient/): Case de UX e UI do app de saúde Xingu4H Patient: benchmark, personas, arquitetura da informação e telas para consultas, exames e tratamentos.
 - [Newfrut](https://acasadesign.pro/projetos/newfrut/): Case da Newfrut, marca de sucos de Contagem-MG: reposicionamento, logotipo em lettering, redesign de embalagem com antes e depois e aplicações.
 - [Junta](https://acasadesign.pro/projetos/junta-junta/): Case da Junta, app de vaquinhas: identidade, ilustração 3D, interface e motion. Cada pessoa é uma fatia do anel, do churrasco à causa social.
