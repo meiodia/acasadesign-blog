@@ -4,9 +4,14 @@ $repo = __DIR__; $home = '/home/cassiusf'; $web = $home . '/public_html'; $bkp =
 $log = function ($m) { echo date('c') . ' ' . $m . "\n"; };
 if (is_file("$repo/PAUSAR")) { $log('pausado'); exit; }
 if (!is_dir($web) || !is_dir("$repo/site")) { $log('pasta ausente'); exit(1); }
-if (is_file("$repo/base/index-abril.html") && !is_file("$repo/site/index.html")) {
-  shell_exec('diff -U0 ' . escapeshellarg("$repo/base/index-abril.html") . ' ' . escapeshellarg("$web/index.html") . ' > ' . escapeshellarg("$bkp/diferenca.txt"));
-  shell_exec('sha256sum ' . escapeshellarg("$web/index.html") . ' >> ' . escapeshellarg("$bkp/diferenca.txt"));
+if (is_file("$repo/ESPIAR")) {
+  $h = file("$web/index.html"); $o = ''; $in = false;
+  foreach ($h as $n => $l) {
+    if (strpos($l, 'works-grid') !== false && strpos($l, '<') !== false) $in = true;
+    if ($in || preg_match('/works-grid|\.work-|fatia|xingu|informe|home ?broker|small-img|data-(en|pt)|i18n/i', $l)) $o .= ($n + 1) . ': ' . mb_substr(rtrim($l), 0, 700) . "\n";
+    if ($in && strpos($l, '</section>') !== false) $in = false;
+  }
+  file_put_contents("$bkp/trecho.txt", $o);
 }
 $plan = [];
 $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator("$repo/site", FilesystemIterator::SKIP_DOTS));
