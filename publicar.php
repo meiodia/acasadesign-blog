@@ -36,13 +36,13 @@ foreach (glob("$repo/mudancas/*.json") as $m) {
   if (!$h || !is_array($t)) { $log("$n: arquivo inválido"); break; }
   $ok = true;
   foreach ($t as $k => $x) {
-    if (isset($x['card'], $x['atributos'])) { // {"card": texto, "atributos": {"href","src","alt"}}: troca atributos já existentes de um único card
+    if (isset($x['card'], $x['atributos'])) { // {"card": texto, "atributos": {"href","src","alt","target"}}: troca atributos já existentes de um único card
       $c = 0; $falta = false;
       $novo = preg_replace_callback('#<a\b[^>]*>(?:(?!</a>).)*</a>#s', function ($m) use ($x, &$c, &$falta) {
         if (strpos($m[0], 'work-card') === false || strpos($m[0], $x['card']) === false) return $m[0];
         $c++; $q = $m[0];
         foreach ($x['atributos'] as $a => $v) {
-          if (!in_array($a, ['href', 'src', 'alt'], true)) { $falta = true; continue; }
+          if (!in_array($a, ['href', 'src', 'alt', 'target'], true)) { $falta = true; continue; }
           $q = preg_replace_callback('#(\s' . $a . '=")[^"]*(")#', function ($n) use ($v) { return $n[1] . htmlspecialchars($v) . $n[2]; }, $q, 1, $f);
           if ($f !== 1) $falta = true;
         }

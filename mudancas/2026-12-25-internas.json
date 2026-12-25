@@ -1,0 +1,30 @@
+[
+ {
+  "card": ">Fatia</h3>",
+  "atributos": {
+   "href": "/projetos/fatia/",
+   "target": "_self"
+  }
+ },
+ {
+  "card": ">Junta</h3>",
+  "atributos": {
+   "href": "/projetos/junta/",
+   "target": "_self"
+  }
+ },
+ {
+  "card": ">Casa Design</h3>",
+  "atributos": {
+   "href": "/projetos/casa-design/",
+   "target": "_self"
+  }
+ },
+ {
+  "card": "Xingu4H · 2026",
+  "atributos": {
+   "href": "/projetos/xingu4h-patient/",
+   "target": "_self"
+  }
+ }
+]
