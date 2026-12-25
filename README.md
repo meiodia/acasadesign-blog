@@ -15,4 +15,5 @@ todas as ocorrências de um `de`. Sem isso, cada `de` precisa aparecer exatament
 
 `site/projetos/<slug>/index.html` é gerado: edite o texto (pt, en) em `fonte/casos.py` e rode `python3 fonte/gera.py`.
 Não edite o HTML gerado. Imagens em `site/projetos/img/<slug>/`; estilo em `site/projetos/caso.css`.
+Cada vídeo `x.mp4` precisa de `x-poster.jpg` e `x-anim.webp` (versão usada quando o aparelho bloqueia o autoplay).
 Imagem trocada precisa de nome novo, por causa do cache do servidor.
