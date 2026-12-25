@@ -75,3 +75,35 @@
     request();
   }));
 })();
+
+// VÍDEOS: tocam sozinhos quando aparecem. Se o aparelho bloquear (Modo Pouca Energia,
+// economia de dados, navegador dentro de app), entra a versão em imagem animada (-anim.webp).
+(() => {
+  const troca = v => {
+    if (v.dataset.trocado) return;
+    v.dataset.trocado = '1';
+    const i = new Image();
+    i.alt = v.getAttribute('aria-label') || '';
+    if (v.dataset.en) i.dataset.en = v.dataset.en;
+    if (v.dataset.pt) i.dataset.pt = v.dataset.pt;
+    i.width = v.width; i.height = v.height;
+    i.style.cssText = 'display:block;width:100%;height:auto';
+    i.onload = () => { v.pause(); v.replaceWith(i); };
+    i.onerror = () => { v.controls = true; };
+    i.src = v.getAttribute('src').replace('.mp4', '-anim.webp');
+  };
+  const toca = v => {
+    v.muted = v.defaultMuted = true;
+    const p = v.play();
+    if (p) p.catch(e => { if (e.name === 'NotAllowedError') troca(v); });
+  };
+  const vs = [...document.querySelectorAll('video[autoplay]')];
+  if (!('IntersectionObserver' in window)) return vs.forEach(toca);
+  const o = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) toca(e.target); else e.target.pause();
+  }), { threshold: 0.15 });
+  vs.forEach(v => o.observe(v));
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) vs.forEach(v => { const r = v.getBoundingClientRect(); if (v.isConnected && r.bottom > 0 && r.top < innerHeight) toca(v); });
+  });
+})();
