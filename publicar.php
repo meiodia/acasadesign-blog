@@ -46,6 +46,9 @@ foreach (glob("$repo/mudancas/*.json") as $m) {
           $q = preg_replace_callback('#(\s' . $a . '=")[^"]*(")#', function ($n) use ($v) { return $n[1] . htmlspecialchars($v) . $n[2]; }, $q, 1, $f);
           if ($f !== 1) $falta = true;
         }
+        if (isset($x['atributos']['src'])) { // imagem trocada: remove as versões alternativas antigas, que ganhariam do novo src
+          $q = preg_replace(['#<source\b[^>]*>\s*#i', '#\s(?:srcset|sizes)="[^"]*"#i'], '', $q);
+        }
         return $q;
       }, $h);
       if ($c !== 1 || $falta || !is_string($novo)) { $log("$n: card $k encontrou $c trechos"); $ok = false; } else $h = $novo;
