@@ -36,6 +36,21 @@ foreach (glob("$repo/mudancas/*.json") as $m) {
   if (!$h || !is_array($t)) { $log("$n: arquivo inválido"); break; }
   $ok = true;
   foreach ($t as $k => $x) {
+    if (isset($x['card'], $x['atributos'])) { // {"card": texto, "atributos": {"href","src","alt"}}: troca atributos já existentes de um único card
+      $c = 0; $falta = false;
+      $novo = preg_replace_callback('#<a\b[^>]*>(?:(?!</a>).)*</a>#s', function ($m) use ($x, &$c, &$falta) {
+        if (strpos($m[0], 'work-card') === false || strpos($m[0], $x['card']) === false) return $m[0];
+        $c++; $q = $m[0];
+        foreach ($x['atributos'] as $a => $v) {
+          if (!in_array($a, ['href', 'src', 'alt'], true)) { $falta = true; continue; }
+          $q = preg_replace_callback('#(\s' . $a . '=")[^"]*(")#', function ($n) use ($v) { return $n[1] . htmlspecialchars($v) . $n[2]; }, $q, 1, $f);
+          if ($f !== 1) $falta = true;
+        }
+        return $q;
+      }, $h);
+      if ($c !== 1 || $falta || !is_string($novo)) { $log("$n: card $k encontrou $c trechos"); $ok = false; } else $h = $novo;
+      continue;
+    }
     if (isset($x['card'])) { // {"card": texto do card, "href": link}: preenche o link de um card que ainda aponta para "#"
       $c = 0;
       $novo = preg_replace_callback('#<a\b[^>]*>(?:(?!</a>).)*</a>#s', function ($m) use ($x, &$c) {
@@ -48,7 +63,7 @@ foreach (glob("$repo/mudancas/*.json") as $m) {
       continue;
     }
     $c = substr_count($h, $x['de']);
-    if ($c !== 1) { $log("$n: troca $k encontrou $c trechos"); $ok = false; } else $h = str_replace($x['de'], $x['para'], $h);
+    if ($c !== 1 && !($c > 1 && !empty($x['todas']))) { $log("$n: troca $k encontrou $c trechos"); $ok = false; } else $h = str_replace($x['de'], $x['para'], $h);
   }
   if (!$ok) { $log("$n: nada alterado"); break; }
   @mkdir("$bkp/$stamp", 0700, true);

@@ -1,0 +1,25 @@
+[
+ {
+  "card": "Xingu",
+  "atributos": {
+   "href": "https://www.behance.net/gallery/260469015/Xingu4H-App-de-saude-UXUI-e-design-system",
+   "src": "img-xingu4h.webp",
+   "alt": "Xingu4H Patient, app de saúde"
+  }
+ },
+ {
+  "de": "Xingu4H · 2023 ·",
+  "para": "Xingu4H · 2026 ·",
+  "todas": true
+ },
+ {
+  "de": "Patient app that brings treatments, appointments, medications and health goals together in one place.",
+  "para": "Health app that builds the agenda with you, so you arrive at the appointment knowing what to say. Full redesign, design system, 3D and motion.",
+  "todas": true
+ },
+ {
+  "de": "App para pacientes que reúne tratamentos, consultas, medicamentos e metas de saúde em um único lugar.",
+  "para": "App de saúde que monta a pauta com você, para chegar na consulta sabendo o que dizer. Redesign completo, design system, 3D e motion.",
+  "todas": true
+ }
+]
