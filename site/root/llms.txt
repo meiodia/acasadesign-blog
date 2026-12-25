@@ -22,7 +22,7 @@
 
 ## Projetos
 - [Fatia](https://acasadesign.pro/projetos/fatia/): Case do Fatia, app de finanças pessoais: marca, 3D, interface em modo claro e escuro e motion, para mostrar quanto sobra até o próximo salário.
-- [Xingu4H Patient](https://acasadesign.pro/projetos/xingu4h-patient/): Case de UX e UI do app de saúde Xingu4H Patient: benchmark, personas, arquitetura da informação e telas para consultas, exames e tratamentos.
+- [Xingu4H Patient](https://acasadesign.pro/projetos/xingu4h-patient/): Case de redesign do app de saúde Xingu4H Patient: conceito, UX, UI, design system, personagens em 3D e motion para chegar na consulta sabendo o que dizer.
 - [Newfrut](https://acasadesign.pro/projetos/newfrut/): Case da Newfrut, marca de sucos de Contagem-MG: reposicionamento, logotipo em lettering, redesign de embalagem com antes e depois e aplicações.
 - [Junta](https://acasadesign.pro/projetos/junta-junta/): Case da Junta, app de vaquinhas: identidade, ilustração 3D, interface e motion. Cada pessoa é uma fatia do anel, do churrasco à causa social.
 - [Bravos](https://acasadesign.pro/projetos/bravos/): Case do Bravos BBQ do Vale, festival de churrasco em Guaratinguetá-SP: naming, lettering desenhado à mão, paleta de cores e aplicações da marca.
