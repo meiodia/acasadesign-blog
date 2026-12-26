@@ -126,13 +126,12 @@ dict(slug=C, nome='Casa Design', h1='Casa<br><em>Design</em>', capa='01-capa.jpg
   ('g',[('03-conceito.jpg',('Conceito','Concept'),('Burning down the house, ao lado do símbolo da casa com chama','Burning down the house, next to the symbol of the house with a flame'),0),
    ('05-simbolo.jpg',('O desenho','The drawing'),('Construção do símbolo: casa, chama e sorriso','Symbol construction: house, flame and smile'),0)]),
   ('d',[(('Quatro cores, pouca conversa','Four colors, no fuss'),('Preto quente, creme, chama e brasa. A paleta curta limita as campanhas, mas faz qualquer peça ser reconhecida antes do logo.','Warm black, cream, flame and ember. A short palette limits campaigns, but makes any piece recognizable before the logo.')),
-   (('Um material só no 3D','A single material in 3D'),('O vidro tinha bom volume e a textura errada. Ficou a cerâmica fosca na casa e na chama, com a luz fazendo o resto.','Glass had good volume and the wrong texture. Matte ceramic stayed, on both house and flame, with light doing the rest.')),
+   (('Um material só no 3D','A single material in 3D'),('Cerâmica fosca na casa e na chama, com a luz fazendo o resto. Perde brilho e ganha unidade com o logo.','Matte ceramic on both house and flame, with light doing the rest. It gives up shine and gains unity with the logo.')),
    (('Uma gramática para seis serviços','One grammar for six services'),('Em vez de seis ilustrações soltas, toda imagem parte de uma pergunta de cliente e desce em três linhas: rascunho, virada e entrega.','Instead of six loose illustrations, every image starts from a client’s question and comes down in three lines: draft, turning point and delivery.'))]),
   ('t',('Do logo ao objeto','From logo to object'),(
-   ['A casa em 3D levou quatro rodadas: logo extrudado, vidro, cerâmica fosca e a escolhida, em que a chama ganha corpo e gira. A cada rodada, uma crítica clara sobre câmera, material ou luz decidia o que mudar na próxima.'],
-   ['The 3D house took four rounds: extruded logo, glass, matte ceramic and the chosen one, where the flame gains body and twists. In each round, one clear critique of camera, material or light decided what to change next.'])),
-  ('g',[('09-rodadas.jpg',('Quatro rodadas','Four rounds'),('Quatro rodadas da casa em 3D','Four rounds of the 3D house'),1),
-   ('10-casa3d.jpg',('Um material só','A single material'),('Traço da casa ao lado da versão final em cerâmica','House outline next to the final ceramic version'),0),
+   ['O símbolo virou uma casa em cerâmica fosca, e a chama ganhou corpo e movimento. É a mesma ideia do logo, agora com luz e volume, pronta para sair da tela e ir para o cartão, a camiseta e o caderno.'],
+   ['The symbol became a matte ceramic house, and the flame gained body and movement. It is the same idea as the logo, now with light and volume, ready to leave the screen for the business card, the t-shirt and the notebook.'])),
+  ('g',[('10-casa3d.jpg',('Um material só','A single material'),('Traço da casa ao lado da versão final em cerâmica','House outline next to the final ceramic version'),0),
    ('08-marca.jpg',('Sistema','System'),('Painel com logo, símbolo, cores e tipografia da Casa','Board with Casa logo, symbol, colors and typography'),0),
    ('12-cartoes.jpg',('Cartões','Business cards'),('Cartões de visita com o logo da Casa e borda vermelha','Business cards with the Casa logo and red edges'),0),
    ('14-camiseta.jpg',('Aplicações','Applications'),('Camiseta e caderno pretos com a marca','Black t-shirt and notebook with the brand'),0)]),
@@ -145,7 +144,7 @@ dict(slug=C, nome='Casa Design', h1='Casa<br><em>Design</em>', capa='01-capa.jpg
    ('20-site.jpg',('Processo e diagnóstico','Process and diagnosis'),('Seções de processo e diagnóstico do site','Process and diagnosis sections of the site'),0),
    ('21-celular.jpg',('No celular','On mobile'),('Três telas do site no celular','Three mobile screens of the site'),0)]),
   ('t',('A IA executa. O critério é de design','AI executes. Judgment is design'),(
-   ['Fiquei com o conceito, a escolha do logo, a crítica de cada rodada e a decisão do que vai ao ar. O Gemini gerou a casa em 3D a partir do logo e de prompts de câmera, luz e material. O Claude construiu o site, a animação de entrada e o sistema de linhas.'],
-   ['I kept the concept, the logo choice, the critique of each round and the decision of what goes live. Gemini generated the 3D house from the logo and prompts for camera, light and material. Claude built the site, the opening animation and the line system.']))],
+   ['Fiquei com o conceito, a escolha do logo, a direção de arte e a decisão do que vai ao ar. O Gemini gerou a casa em 3D a partir do logo e de prompts de câmera, luz e material. O Claude construiu o site, a animação de entrada e o sistema de linhas.'],
+   ['I kept the concept, the logo choice, the art direction and the decision of what goes live. Gemini generated the 3D house from the logo and prompts for camera, light and material. Claude built the site, the opening animation and the line system.']))],
  be='https://www.behance.net/gallery/260393771/Casa-Design-marca-e-site', extra=(('Visitar acasadesign.pro ↗','Visit acasadesign.pro ↗'),'https://acasadesign.pro/')),
 ]
