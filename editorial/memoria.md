@@ -35,4 +35,8 @@ e transformar leitura em pedido de orçamento (diagnóstico na home e WhatsApp).
 - Clusters ainda vazios: Branding e vendas, Cultura visual, Estudos de caso.
 
 ## Resultados (Search Console / Analytics)
-Sem dados ainda.
+- 2026-12-27: primeiras impressões (Windsor.ai, Search Console): estúdio BH 2 (posição 10), logotipo x identidade 2 (posição 48), quanto custa identidade 2 (posição 94,5). Sem cliques.
+
+## Verificações e correções
+- 2026-12-30: posts de 23/12 e quando-fazer-rebranding conferidos no ar (título, links, /blog/ e sitemap.xml). Imagem da capa não aberta; faixa da Cronoshare também por conferir.
+- 2026-12-30: quanto-custa-identidade-visual citava faixas da Shopify (R$ 5.000 a R$ 250.000) que não estão na fonte. Corrigido em site/pages para até R$ 6.000, R$ 6.000 a R$ 20.000 e acima de R$ 20.000.
